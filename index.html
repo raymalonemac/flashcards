@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>FlashMath Défi — Multiplications &amp; Divisions</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -12,25 +12,40 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    body {
+    html {
       background:
         radial-gradient(ellipse at 18% 12%, rgba(168, 85, 247, 0.34) 0%, transparent 48%),
         radial-gradient(ellipse at 85% 20%, rgba(56, 189, 248, 0.24) 0%, transparent 45%),
         radial-gradient(ellipse at 50% 88%, rgba(236, 72, 153, 0.22) 0%, transparent 50%),
         radial-gradient(circle at 50% 35%, #1e1348 0%, #0d0a26 55%, #050312 100%);
+      background-color: #050312;
+      min-height: 100%;
+    }
+    body {
+      background: transparent;
       min-height: 100vh;
       color: #f8fafc;
       overflow-x: hidden;
       position: relative;
+      touch-action: manipulation;
     }
 
-    /* Starry Sky & Magical Sparkles */
+    /* Starry Sky & Magical Sparkles strictly behind UI */
     #starry-sky {
       position: fixed;
       inset: 0;
-      z-index: 0;
+      z-index: -1;
       pointer-events: none;
       overflow: hidden;
+    }
+    #app-shell {
+      position: relative;
+      z-index: 10;
+    }
+    .app-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
     }
     .sky-star {
       position: absolute;
@@ -98,13 +113,13 @@
     }
 
     .glass {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.09);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.16);
     }
     .glass-strong {
-      background: rgba(15, 23, 42, 0.74);
+      background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -127,6 +142,12 @@
     }
     .card-back {
       transform: rotateY(180deg);
+    }
+    .num-key {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
     }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -168,10 +189,10 @@
   <!-- Starry Sky & Magical Sparkles Layer -->
   <div id="starry-sky" aria-hidden="true"></div>
 
-  <div class="relative z-10 max-w-3xl mx-auto px-4 py-5 sm:py-8 min-h-screen flex flex-col">
+  <div id="app-shell" class="max-w-3xl mx-auto px-4 py-4 sm:py-7 min-h-screen flex flex-col">
 
     <!-- Top Navigation Bar -->
-    <header class="flex items-center justify-between gap-3 mb-6">
+    <header class="flex items-center justify-between gap-3 mb-5">
       <button id="btn-home-logo" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-fuchsia-500 via-purple-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-fuchsia-500/25 group-hover:scale-105 transition-transform">
           <span class="text-lg font-black text-white">×÷</span>
@@ -288,9 +309,9 @@
     </main>
 
     <!-- VIEW 2: GAMEPLAY -->
-    <section id="view-game" class="hidden flex-1 flex flex-col justify-between gap-3.5 animate-pop">
+    <section id="view-game" class="hidden flex-1 flex flex-col justify-between gap-3 animate-pop">
       <!-- HUD + Mascot Companion -->
-      <div class="glass rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="glass rounded-2xl p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 sm:gap-3">
           <div id="mascot-game" class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 animate-mascot"></div>
           <div class="flex flex-wrap items-center gap-2">
@@ -319,8 +340,8 @@
       </div>
 
       <!-- HUGE COUNTDOWN BAR -->
-      <div id="huge-timer-box" class="glass-strong rounded-3xl p-3.5 sm:p-4 border-2 border-cyan-400/45 shadow-2xl shadow-cyan-500/20">
-        <div class="flex items-center justify-between mb-2 px-1">
+      <div id="huge-timer-box" class="glass-strong rounded-3xl p-3 sm:p-4 border-2 border-cyan-400/45 shadow-2xl shadow-cyan-500/20">
+        <div class="flex items-center justify-between mb-1.5 px-1">
           <span class="text-xs sm:text-sm font-black uppercase tracking-wider text-cyan-200 flex items-center gap-1.5">
             ⏳ Chrono de la carte
           </span>
@@ -342,39 +363,37 @@
       <div class="card-scene w-full my-auto">
         <div id="flashcard-inner" class="card-inner">
           <!-- Front -->
-          <div class="card-face glass rounded-3xl p-6 sm:p-9 shadow-2xl text-center">
-            <div class="flex items-center justify-center mb-2">
+          <div class="card-face glass rounded-3xl p-5 sm:p-7 shadow-2xl text-center">
+            <div class="flex items-center justify-center mb-1">
               <span id="card-type-pill" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-purple-200">Multiplication</span>
             </div>
 
-            <div id="question-text" class="text-5xl sm:text-6xl font-black tracking-tight text-white my-5 sm:my-7 tabular-nums">
+            <div id="question-text" class="text-4xl sm:text-6xl font-black tracking-tight text-white my-3 sm:my-5 tabular-nums">
               7 × 8
             </div>
 
             <form id="answer-form" class="max-w-xs mx-auto">
-              <input id="answer-input" type="number" inputmode="numeric" autocomplete="off" placeholder="?"
-                class="w-full text-center text-3xl sm:text-4xl font-black py-3.5 px-4 rounded-2xl bg-slate-900/70 border-2 border-purple-400/40 focus:border-cyan-400 focus:outline-none text-white placeholder-purple-300/30 transition" />
-              <button type="submit"
-                class="mt-3.5 w-full py-3.5 rounded-2xl font-extrabold text-base text-white bg-gradient-to-r from-fuchsia-500 to-cyan-500 hover:brightness-110 active:scale-[0.99] transition shadow-lg shadow-fuchsia-500/25">
-                Valider (Entrée)
-              </button>
-            </form>
+              <input id="answer-input" type="text" inputmode="none" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="?"
+                class="w-full text-center text-3xl sm:text-4xl font-black py-2.5 sm:py-3 px-4 rounded-2xl bg-slate-900/75 border-2 border-purple-400/40 focus:border-cyan-400 focus:outline-none text-white placeholder-purple-300/30 transition" />
 
-            <!-- Compact On-Screen Numpad for Touch/Quick Play -->
-            <div class="grid grid-cols-5 gap-2 max-w-xs mx-auto mt-4 sm:hidden" id="mobile-numpad">
-              <button type="button" data-key="1" class="num-key glass py-2.5 rounded-xl font-bold text-lg active:bg-white/20">1</button>
-              <button type="button" data-key="2" class="num-key glass py-2.5 rounded-xl font-bold text-lg active:bg-white/20">2</button>
-              <button type="button" data-key="3" class="num-key glass py-2.5 rounded-xl font-bold text-lg active:bg-white/20">3</button>
-              <button type="button" data-key="4" class="num-key glass py-2.5 rounded-xl font-bold text-lg active:bg-white/20">4</button>
-              <button type="button" data-key="5" class="num-key glass py-2.5 rounded-xl font-bold text-lg active:bg-white/20">5</button>
-              <button type="button" data-key="6" class="num-key glass py-2.5 rounded-xl font-bold text-lg active:bg-white/20">6</button>
-              <button type="button" data-key="7" class="num-key glass py-2.5 rounded-xl font-bold text-lg active:bg-white/20">7</button>
-              <button type="button" data-key="8" class="num-key glass py-2.5 rounded-xl font-bold text-lg active:bg-white/20">8</button>
-              <button type="button" data-key="9" class="num-key glass py-2.5 rounded-xl font-bold text-lg active:bg-white/20">9</button>
-              <button type="button" data-key="0" class="num-key glass py-2.5 rounded-xl font-bold text-lg active:bg-white/20">0</button>
-              <button type="button" data-key="back" class="num-key col-span-2 glass py-2 rounded-xl font-bold text-sm text-rose-200 active:bg-white/20">⌫ Effacer</button>
-              <button type="button" data-key="ok" class="num-key col-span-3 bg-cyan-500/30 border border-cyan-400/50 py-2 rounded-xl font-bold text-sm text-cyan-100 active:bg-cyan-500/50">Valider ✓</button>
-            </div>
+              <!-- Touch-Friendly 3x4 Numerical Keypad (Visible on All Screen Sizes) -->
+              <div id="touch-numpad" class="grid grid-cols-3 gap-2 sm:gap-2.5 mt-3.5" role="group" aria-label="Pavé numérique tactile">
+                <button type="button" data-key="1" class="num-key glass hover:bg-white/15 active:scale-95 active:bg-white/25 h-12 sm:h-14 rounded-2xl font-black text-xl sm:text-2xl text-white transition shadow-md">1</button>
+                <button type="button" data-key="2" class="num-key glass hover:bg-white/15 active:scale-95 active:bg-white/25 h-12 sm:h-14 rounded-2xl font-black text-xl sm:text-2xl text-white transition shadow-md">2</button>
+                <button type="button" data-key="3" class="num-key glass hover:bg-white/15 active:scale-95 active:bg-white/25 h-12 sm:h-14 rounded-2xl font-black text-xl sm:text-2xl text-white transition shadow-md">3</button>
+                <button type="button" data-key="4" class="num-key glass hover:bg-white/15 active:scale-95 active:bg-white/25 h-12 sm:h-14 rounded-2xl font-black text-xl sm:text-2xl text-white transition shadow-md">4</button>
+                <button type="button" data-key="5" class="num-key glass hover:bg-white/15 active:scale-95 active:bg-white/25 h-12 sm:h-14 rounded-2xl font-black text-xl sm:text-2xl text-white transition shadow-md">5</button>
+                <button type="button" data-key="6" class="num-key glass hover:bg-white/15 active:scale-95 active:bg-white/25 h-12 sm:h-14 rounded-2xl font-black text-xl sm:text-2xl text-white transition shadow-md">6</button>
+                <button type="button" data-key="7" class="num-key glass hover:bg-white/15 active:scale-95 active:bg-white/25 h-12 sm:h-14 rounded-2xl font-black text-xl sm:text-2xl text-white transition shadow-md">7</button>
+                <button type="button" data-key="8" class="num-key glass hover:bg-white/15 active:scale-95 active:bg-white/25 h-12 sm:h-14 rounded-2xl font-black text-xl sm:text-2xl text-white transition shadow-md">8</button>
+                <button type="button" data-key="9" class="num-key glass hover:bg-white/15 active:scale-95 active:bg-white/25 h-12 sm:h-14 rounded-2xl font-black text-xl sm:text-2xl text-white transition shadow-md">9</button>
+                <button type="button" data-key="back" aria-label="Effacer un chiffre"
+                  class="num-key bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 active:scale-95 h-12 sm:h-14 rounded-2xl font-extrabold text-lg sm:text-xl text-rose-200 transition shadow-md">⌫</button>
+                <button type="button" data-key="0" class="num-key glass hover:bg-white/15 active:scale-95 active:bg-white/25 h-12 sm:h-14 rounded-2xl font-black text-xl sm:text-2xl text-white transition shadow-md">0</button>
+                <button type="button" data-key="ok" aria-label="Valider la réponse"
+                  class="num-key bg-gradient-to-r from-fuchsia-500 to-cyan-500 hover:brightness-110 active:scale-95 h-12 sm:h-14 rounded-2xl font-black text-base sm:text-lg text-white transition shadow-lg shadow-fuchsia-500/25">OK ✓</button>
+              </div>
+            </form>
           </div>
 
           <!-- Back (Feedback) -->
@@ -388,7 +407,7 @@
       </div>
 
       <div class="text-center text-xs text-purple-200/65">
-        Astuce : tape directement ta réponse et appuie sur <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-purple-100 font-mono">Entrée</kbd>
+        Astuce : utilise le pavé numérique tactile ou ton clavier (<kbd class="px-1.5 py-0.5 rounded bg-white/10 text-purple-100 font-mono">Entrée</kbd>)
       </div>
     </section>
 
@@ -433,12 +452,12 @@
             <div id="qrcode-box" class="flex items-center justify-center min-w-[164px] min-h-[164px]"></div>
           </div>
           <p class="text-xs text-purple-200/85 mt-3 max-w-md mx-auto">
-            Scanne ce QR code avec un téléphone pour ouvrir la <strong>page officielle de récompense</strong>, ou clique sur le bouton ci-dessous.
+            Scanne ce QR code avec un téléphone pour afficher le <strong>certificat de récompense</strong>, ou clique sur le bouton ci-dessous.
           </p>
           <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
             <button id="btn-open-completion" type="button"
               class="px-4 py-2.5 rounded-xl font-bold text-sm bg-amber-400 text-slate-950 hover:bg-amber-300 transition shadow-md">
-              🎟️ Ouvrir la page de récompense
+              🎟️ Afficher le certificat
             </button>
             <button id="btn-copy-link" type="button"
               class="px-4 py-2.5 rounded-xl font-bold text-sm glass hover:bg-white/15 text-white transition">
@@ -472,24 +491,28 @@
       </div>
     </section>
 
-    <!-- VIEW 4: COMPLETION / PRIZE CERTIFICATE PAGE (?victoire=1) -->
-    <section id="view-completion" class="hidden flex-1 flex flex-col justify-center animate-pop">
-      <div class="glass rounded-3xl p-6 sm:p-10 shadow-2xl text-center border-2 border-amber-400/50 relative overflow-hidden">
+    <!-- MODAL 1: COMPLETION / PRIZE CERTIFICATE MODAL (?victoire=1 or Button) -->
+    <div id="modal-completion" role="dialog" aria-modal="true" aria-labelledby="cert-heading"
+      class="app-modal hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+      <div class="glass-strong rounded-3xl p-6 sm:p-8 w-full max-w-lg shadow-2xl text-center border-2 border-amber-400/50 relative animate-pop my-auto">
+        <button id="btn-close-completion" type="button" aria-label="Fermer le certificat"
+          class="absolute top-4 right-4 w-9 h-9 rounded-xl glass hover:bg-white/20 text-purple-100 hover:text-white text-xl font-bold flex items-center justify-center">×</button>
+
         <div id="mascot-cert" class="w-24 h-24 mx-auto mb-2 animate-mascot"></div>
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold uppercase tracking-wider mb-4">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold uppercase tracking-wider mb-3">
           ✨ Certificat officiel de réussite
         </div>
 
-        <h2 class="text-3xl sm:text-4xl font-black text-white">
+        <h2 id="cert-heading" class="text-2xl sm:text-3xl font-black text-white">
           Félicitations <span id="cert-name" class="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 to-cyan-300">Championne</span> !
         </h2>
-        <p class="text-sm sm:text-base text-purple-100/90 mt-2">
+        <p class="text-sm text-purple-100/90 mt-1.5">
           Tu as relevé le défi FlashMath avec brio et débloqué ta récompense.
         </p>
 
-        <div class="my-6 glass-strong rounded-3xl p-6 border border-fuchsia-400/40 max-w-md mx-auto">
+        <div class="my-5 glass rounded-3xl p-5 border border-fuchsia-400/40">
           <div class="text-xs uppercase tracking-widest text-fuchsia-300 font-bold mb-1">Bon valable pour</div>
-          <div id="cert-prize" class="text-2xl font-black text-amber-300">🎁 Surprise spéciale</div>
+          <div id="cert-prize" class="text-xl sm:text-2xl font-black text-amber-300">🎁 Surprise spéciale</div>
           <div class="mt-4 pt-4 border-t border-white/10 grid grid-cols-3 gap-2 text-xs">
             <div>
               <div class="text-purple-200/70">Score</div>
@@ -507,19 +530,26 @@
           <div id="cert-meta" class="text-xs text-purple-200/60 mt-3"></div>
         </div>
 
-        <button id="btn-cert-play" type="button"
-          class="px-6 py-3.5 rounded-2xl font-extrabold text-white bg-gradient-to-r from-fuchsia-500 to-cyan-500 hover:brightness-110 transition shadow-lg">
-          🚀 Lancer une nouvelle partie
-        </button>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button id="btn-cert-play" type="button"
+            class="flex-1 px-5 py-3 rounded-2xl font-extrabold text-white bg-gradient-to-r from-fuchsia-500 to-cyan-500 hover:brightness-110 transition shadow-lg">
+            🚀 Nouvelle partie
+          </button>
+          <button id="btn-cert-done" type="button"
+            class="px-5 py-3 rounded-2xl font-bold glass hover:bg-white/15 text-purple-100 transition">
+            Fermer
+          </button>
+        </div>
       </div>
-    </section>
+    </div>
 
-    <!-- SETTINGS MODAL (Customize Player & Prize) -->
-    <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <!-- MODAL 2: SETTINGS MODAL (Customize Player & Prize) -->
+    <div id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-heading"
+      class="app-modal hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="glass-strong rounded-3xl p-6 w-full max-w-md shadow-2xl border border-white/20 animate-pop">
         <div class="flex items-center justify-between mb-4">
-          <h3 class="text-lg font-extrabold text-white">🎁 Personnaliser le défi</h3>
-          <button id="btn-close-settings" type="button" class="text-purple-200 hover:text-white text-xl font-bold px-2">×</button>
+          <h3 id="settings-heading" class="text-lg font-extrabold text-white">🎁 Personnaliser le défi</h3>
+          <button id="btn-close-settings" type="button" aria-label="Fermer" class="text-purple-200 hover:text-white text-xl font-bold px-2">×</button>
         </div>
         <form id="settings-form" class="space-y-4">
           <div>
@@ -544,8 +574,28 @@
       </div>
     </div>
 
+    <!-- MODAL 3: QUIT CONFIRMATION MODAL -->
+    <div id="modal-quit" role="dialog" aria-modal="true" aria-labelledby="quit-heading"
+      class="app-modal hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="glass-strong rounded-3xl p-6 w-full max-w-sm shadow-2xl border border-white/20 text-center animate-pop">
+        <div class="text-3xl mb-2">🐾</div>
+        <h3 id="quit-heading" class="text-lg font-extrabold text-white">Quitter la partie ?</h3>
+        <p class="text-sm text-purple-200/85 mt-1.5">Ta progression sur cette série sera perdue.</p>
+        <div class="flex gap-2.5 mt-5">
+          <button id="btn-confirm-quit" type="button"
+            class="flex-1 py-2.5 rounded-xl font-bold text-sm bg-rose-500/80 hover:bg-rose-500 text-white transition">
+            Oui, quitter
+          </button>
+          <button id="btn-cancel-quit" type="button"
+            class="flex-1 py-2.5 rounded-xl font-bold text-sm glass hover:bg-white/15 text-purple-100 transition">
+            Continuer
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Toast Notification -->
-    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900/95 border border-cyan-400/40 text-sm font-bold text-cyan-200 shadow-xl"></div>
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-slate-900/95 border border-cyan-400/40 text-sm font-bold text-cyan-200 shadow-xl"></div>
   </div>
 
   <script>
@@ -793,7 +843,8 @@
         cardTimeLeft: 10,
         cardTimerId: null,
         locked: false,
-        completionUrl: ''
+        completionUrl: '',
+        currentView: 'view-home'
       };
 
       // ---------- AUDIO (Web Audio API) ----------
@@ -871,15 +922,40 @@
         } catch (e) {}
       }
 
-      // ---------- DOM HELPERS ----------
+      // ---------- DOM & MODAL HELPERS ----------
       const $ = (id) => document.getElementById(id);
-      const views = ['view-home', 'view-game', 'view-results', 'view-completion'];
+      const views = ['view-home', 'view-game', 'view-results'];
+      const modals = ['modal-settings', 'modal-completion', 'modal-quit'];
 
       function showView(viewId) {
+        state.currentView = viewId;
         views.forEach((id) => {
           const el = $(id);
-          if (id === viewId) el.classList.remove('hidden');
-          else el.classList.add('hidden');
+          if (el) {
+            if (id === viewId) el.classList.remove('hidden');
+            else el.classList.add('hidden');
+          }
+        });
+      }
+
+      function openModal(modalId) {
+        modals.forEach((id) => {
+          const el = $(id);
+          if (el && id !== modalId) el.classList.add('hidden');
+        });
+        const target = $(modalId);
+        if (target) target.classList.remove('hidden');
+      }
+
+      function closeModal(modalId) {
+        const target = $(modalId);
+        if (target) target.classList.add('hidden');
+      }
+
+      function isAnyModalOpen() {
+        return modals.some((id) => {
+          const el = $(id);
+          return el && !el.classList.contains('hidden');
         });
       }
 
@@ -955,6 +1031,37 @@
         return deck;
       }
 
+      // ---------- INPUT / TOUCH KEYPAD HELPERS ----------
+      function configureAnswerInput() {
+        const inp = $('answer-input');
+        // Always prevent Chrome mobile OS keyboard popup by using readOnly on touch/non-desktop or blur on touch
+        inp.readOnly = true;
+      }
+
+      function appendDigit(digit) {
+        if (state.locked || state.currentView !== 'view-game' || isAnyModalOpen()) return;
+        const inp = $('answer-input');
+        if (inp.value.length < 4) inp.value += digit;
+      }
+
+      function backspaceDigit() {
+        if (state.locked || state.currentView !== 'view-game' || isAnyModalOpen()) return;
+        const inp = $('answer-input');
+        inp.value = inp.value.slice(0, -1);
+      }
+
+      function submitCurrentAnswer() {
+        if (state.locked || state.currentView !== 'view-game' || isAnyModalOpen()) return;
+        const inp = $('answer-input');
+        const val = inp.value.trim();
+        if (val === '') {
+          inp.classList.add('animate-shake');
+          setTimeout(() => inp.classList.remove('animate-shake'), 380);
+          return;
+        }
+        handleAnswer(val, false);
+      }
+
       // ---------- GAME LOOP ----------
       function startGame() {
         ensureAudio();
@@ -997,7 +1104,6 @@
         $('question-text').textContent = card.prompt;
         $('answer-input').value = '';
         $('answer-input').disabled = false;
-        setTimeout(() => $('answer-input').focus(), 60);
 
         state.cardTimeLeft = cfg.seconds;
         updateTimerUI(cfg.seconds, cfg.seconds);
@@ -1007,6 +1113,7 @@
         let elapsed = 0;
 
         state.cardTimerId = setInterval(() => {
+          if (isAnyModalOpen()) return;
           elapsed += stepMs;
           const remaining = Math.max(0, (totalMs - elapsed) / 1000);
           state.cardTimeLeft = remaining;
@@ -1029,11 +1136,11 @@
         if (pct <= 30) {
           $('card-timer-bar').className = 'h-full bg-gradient-to-r from-rose-500 via-orange-500 to-amber-400 transition-all duration-100 relative';
           $('hud-timer').className = 'px-3 py-0.5 rounded-xl bg-rose-500/30 border border-rose-400/50 text-xl sm:text-2xl font-black text-rose-100 tabular-nums';
-          box.className = 'glass-strong rounded-3xl p-3.5 sm:p-4 border-2 border-rose-400/75 shadow-2xl timer-urgent-glow';
+          box.className = 'glass-strong rounded-3xl p-3 sm:p-4 border-2 border-rose-400/75 shadow-2xl timer-urgent-glow';
         } else {
           $('card-timer-bar').className = 'h-full bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-amber-300 transition-all duration-100 relative';
           $('hud-timer').className = 'px-3 py-0.5 rounded-xl bg-cyan-500/25 border border-cyan-400/40 text-xl sm:text-2xl font-black text-cyan-100 tabular-nums';
-          box.className = 'glass-strong rounded-3xl p-3.5 sm:p-4 border-2 border-cyan-400/45 shadow-2xl shadow-cyan-500/20';
+          box.className = 'glass-strong rounded-3xl p-3 sm:p-4 border-2 border-cyan-400/45 shadow-2xl shadow-cyan-500/20';
         }
       }
 
@@ -1082,6 +1189,7 @@
         $('flashcard-inner').classList.add('is-flipped');
 
         setTimeout(() => {
+          if (state.currentView !== 'view-game') return;
           state.index += 1;
           if (state.index < state.cards.length) {
             renderCard();
@@ -1177,8 +1285,8 @@
         showView('view-results');
       }
 
-      // ---------- COMPLETION PAGE ----------
-      function openCompletionView(paramsObj) {
+      // ---------- COMPLETION MODAL ----------
+      function openCompletionModal(paramsObj) {
         $('cert-name').textContent = paramsObj.nom || state.playerName || 'Championne';
         $('cert-prize').textContent = '🎁 ' + (paramsObj.prix || state.prizeText);
         $('cert-score').textContent = paramsObj.score || `${state.correctCount}/${state.cards.length}`;
@@ -1186,7 +1294,7 @@
         $('cert-time').textContent = paramsObj.temps || `${state.totalTimeSec}s`;
         const nowStr = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
         $('cert-meta').textContent = `${paramsObj.mode || DIFF_CONFIG[state.diff].label} • ${nowStr}`;
-        showView('view-completion');
+        openModal('modal-completion');
         if (typeof window.confetti === 'function') {
           window.confetti({ particleCount: 70, spread: 65, origin: { y: 0.55 } });
         }
@@ -1195,7 +1303,7 @@
       function checkUrlForCompletion() {
         const params = new URLSearchParams(window.location.search);
         if (params.get('victoire') === '1') {
-          openCompletionView({
+          openCompletionModal({
             nom: params.get('nom') || 'Championne',
             score: params.get('score') || '—',
             pts: params.get('pts') || '—',
@@ -1230,40 +1338,68 @@
         showView('view-home');
       });
       $('btn-home-logo').addEventListener('click', () => {
-        clearInterval(state.cardTimerId);
+        if (state.currentView === 'view-game') {
+          openModal('modal-quit');
+          return;
+        }
         renderHeaderAndHome();
         showView('view-home');
       });
       $('btn-quit').addEventListener('click', () => {
+        openModal('modal-quit');
+      });
+      $('btn-confirm-quit').addEventListener('click', () => {
         clearInterval(state.cardTimerId);
+        closeModal('modal-quit');
         renderHeaderAndHome();
         showView('view-home');
       });
+      $('btn-cancel-quit').addEventListener('click', () => closeModal('modal-quit'));
 
       $('answer-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        const val = $('answer-input').value.trim();
-        if (val === '') {
-          $('answer-input').classList.add('animate-shake');
-          setTimeout(() => $('answer-input').classList.remove('animate-shake'), 380);
-          return;
-        }
-        handleAnswer(val, false);
+        submitCurrentAnswer();
       });
 
+      // Touch + mouse responsive numerical keypad
       document.querySelectorAll('.num-key').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        let lastPointerHandled = 0;
+        const triggerKey = () => {
           if (state.locked) return;
           const k = btn.dataset.key;
-          const inp = $('answer-input');
-          if (k === 'back') {
-            inp.value = inp.value.slice(0, -1);
-          } else if (k === 'ok') {
-            if (inp.value.trim() !== '') handleAnswer(inp.value.trim(), false);
-          } else {
-            if (inp.value.length < 4) inp.value += k;
-          }
+          if (k === 'back') backspaceDigit();
+          else if (k === 'ok') submitCurrentAnswer();
+          else appendDigit(k);
+        };
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          lastPointerHandled = Date.now();
+          triggerKey();
         });
+        btn.addEventListener('click', (e) => {
+          if (Date.now() - lastPointerHandled < 500) return;
+          e.preventDefault();
+          triggerKey();
+        });
+      });
+
+      // Physical keyboard support during gameplay + Escape to close any modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          modals.forEach((id) => closeModal(id));
+          return;
+        }
+        if (state.currentView !== 'view-game' || state.locked || isAnyModalOpen()) return;
+        if (/^[0-9]$/.test(e.key)) {
+          e.preventDefault();
+          appendDigit(e.key);
+        } else if (e.key === 'Backspace' || e.key === 'Delete') {
+          e.preventDefault();
+          backspaceDigit();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          submitCurrentAnswer();
+        }
       });
 
       $('btn-sound').addEventListener('click', () => {
@@ -1275,10 +1411,10 @@
       $('btn-open-settings').addEventListener('click', () => {
         $('input-player-name').value = state.playerName;
         $('input-prize-text').value = state.prizeText;
-        $('modal-settings').classList.remove('hidden');
+        openModal('modal-settings');
       });
-      $('btn-close-settings').addEventListener('click', () => $('modal-settings').classList.add('hidden'));
-      $('btn-cancel-settings').addEventListener('click', () => $('modal-settings').classList.add('hidden'));
+      $('btn-close-settings').addEventListener('click', () => closeModal('modal-settings'));
+      $('btn-cancel-settings').addEventListener('click', () => closeModal('modal-settings'));
 
       $('settings-form').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -1286,12 +1422,12 @@
         state.prizeText = $('input-prize-text').value.trim() || 'Une surprise spéciale';
         saveState();
         renderHeaderAndHome();
-        $('modal-settings').classList.add('hidden');
+        closeModal('modal-settings');
         showToast('Préférences enregistrées !');
       });
 
       $('btn-open-completion').addEventListener('click', () => {
-        openCompletionView({
+        openCompletionModal({
           nom: state.playerName || 'Championne',
           score: `${state.correctCount}/${state.cards.length}`,
           pts: String(state.score),
@@ -1299,6 +1435,36 @@
           prix: state.prizeText,
           mode: DIFF_CONFIG[state.diff].label
         });
+      });
+
+      function closeCompletionModalClean() {
+        closeModal('modal-completion');
+        try {
+          if (window.location.search.includes('victoire=1')) {
+            const cleanUrl = window.location.href.split('?')[0];
+            window.history.replaceState({}, '', cleanUrl);
+          }
+        } catch (e) {}
+      }
+
+      $('btn-close-completion').addEventListener('click', closeCompletionModalClean);
+      $('btn-cert-done').addEventListener('click', closeCompletionModalClean);
+      $('btn-cert-play').addEventListener('click', () => {
+        closeCompletionModalClean();
+        startGame();
+      });
+
+      // Backdrop click closes modals
+      modals.forEach((id) => {
+        const el = $(id);
+        if (el) {
+          el.addEventListener('click', (e) => {
+            if (e.target === el) {
+              if (id === 'modal-completion') closeCompletionModalClean();
+              else closeModal(id);
+            }
+          });
+        }
       });
 
       $('btn-copy-link').addEventListener('click', () => {
@@ -1329,23 +1495,14 @@
         }
       }
 
-      $('btn-cert-play').addEventListener('click', () => {
-        try {
-          const cleanUrl = window.location.href.split('?')[0];
-          window.history.replaceState({}, '', cleanUrl);
-        } catch (e) {}
-        renderHeaderAndHome();
-        showView('view-home');
-      });
-
       // ---------- INIT ----------
       initStarrySky();
       initMascots();
+      configureAnswerInput();
       loadSaved();
       renderHeaderAndHome();
-      if (!checkUrlForCompletion()) {
-        showView('view-home');
-      }
+      showView('view-home');
+      checkUrlForCompletion();
     })();
   </script>
 </body>
