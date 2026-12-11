@@ -6,7 +6,6 @@
   <title>FlashMath Défi — Multiplications, Divisions &amp; Fractions</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -173,10 +172,6 @@
     }
     input[type=number] {
       -moz-appearance: textfield;
-    }
-    #qrcode-box img, #qrcode-box canvas {
-      margin: 0 auto;
-      border-radius: 12px;
     }
     /* ---------- Drifting math glyphs in the sky ---------- */
     .sky-glyph {
@@ -521,7 +516,7 @@
               Prête à battre le chrono<span id="home-player-greeting"></span> ?
             </h2>
             <p class="text-sm text-purple-200/90 mt-1.5">
-              Réussis au moins <strong class="text-cyan-300">80 % du défi</strong> avant la fin du temps pour débloquer ton prix et ton QR code de victoire !
+              Réussis au moins <strong class="text-cyan-300">80 % du défi</strong> avant la fin du temps pour débloquer ton prix et ton certificat de victoire !
             </p>
             <div class="mt-3 inline-flex items-center gap-2 glass-strong rounded-2xl px-3.5 py-2 border border-amber-400/30">
               <span class="text-xs uppercase tracking-wider text-amber-300 font-bold">Objectif Prix :</span>
@@ -593,21 +588,21 @@
             <button type="button" data-diff="easy" class="diff-btn p-3.5 rounded-2xl text-left border transition bg-white/5 border-white/10 text-purple-100 hover:bg-white/10">
               <div class="flex items-center justify-between">
                 <span class="font-bold text-sm">✨ Échauffement</span>
-                <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 font-semibold">15 s</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 font-semibold">30 s</span>
               </div>
               <p class="text-xs text-purple-200/75 mt-1">Tables 2 à 9 • 12 cartes</p>
             </button>
             <button type="button" data-diff="medium" class="diff-btn p-3.5 rounded-2xl text-left border transition bg-gradient-to-br from-cyan-500/25 to-blue-500/25 border-cyan-400 text-white shadow-lg shadow-cyan-500/15">
               <div class="flex items-center justify-between">
                 <span class="font-bold text-sm">🔥 Défi Collège</span>
-                <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-400/25 text-cyan-200 font-semibold">10 s</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-400/25 text-cyan-200 font-semibold">20 s</span>
               </div>
               <p class="text-xs text-purple-100/85 mt-1">Tables 2 à 12 • 15 cartes</p>
             </button>
             <button type="button" data-diff="turbo" class="diff-btn p-3.5 rounded-2xl text-left border transition bg-white/5 border-white/10 text-purple-100 hover:bg-white/10">
               <div class="flex items-center justify-between">
                 <span class="font-bold text-sm">🚀 Mode Turbo</span>
-                <span class="text-xs px-2 py-0.5 rounded-full bg-rose-400/25 text-rose-200 font-semibold">7 s</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-rose-400/25 text-rose-200 font-semibold">14 s</span>
               </div>
               <p class="text-xs text-purple-200/75 mt-1">Tables 2 à 15 • 20 cartes</p>
             </button>
@@ -625,21 +620,21 @@
                   <span class="font-bold text-sm">🌱 Petit jardin</span>
                   <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 font-semibold">4 × 3</span>
                 </div>
-                <p class="text-xs text-purple-200/75 mt-1">12 cartes • familles de 3 • 1 min 30</p>
+                <p class="text-xs text-purple-200/75 mt-1">12 cartes • familles de 3 • 3 min</p>
               </button>
               <button type="button" data-flevel="medium" class="frac-lvl-btn p-3.5 rounded-2xl text-left border">
                 <div class="flex items-center justify-between">
                   <span class="font-bold text-sm">🔥 Grand défi</span>
                   <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-400/25 text-cyan-200 font-semibold">10 × 4</span>
                 </div>
-                <p class="text-xs text-purple-200/75 mt-1">40 cartes • familles de 4 • 4 min</p>
+                <p class="text-xs text-purple-200/75 mt-1">40 cartes • familles de 4 • 8 min</p>
               </button>
               <button type="button" data-flevel="turbo" class="frac-lvl-btn p-3.5 rounded-2xl text-left border">
                 <div class="flex items-center justify-between">
                   <span class="font-bold text-sm">🚀 Méga grille</span>
                   <span class="text-xs px-2 py-0.5 rounded-full bg-rose-400/25 text-rose-200 font-semibold">12 × 6</span>
                 </div>
-                <p class="text-xs text-purple-200/75 mt-1">72 cartes • familles de 3 ou 4 • 8 min</p>
+                <p class="text-xs text-purple-200/75 mt-1">72 cartes • familles de 3 ou 4 • 16 min</p>
               </button>
             </div>
             <p class="text-xs text-purple-200/70 mt-3">Exemple de famille : <strong class="text-white">1/2 = 2/4 = 3/6</strong>. Touche toutes les cartes d'une même famille pour la faire exploser !</p>
@@ -694,7 +689,7 @@
           <span class="text-xs sm:text-sm font-black uppercase tracking-wider text-cyan-200 flex items-center gap-1.5">
             ⏳ Chrono de la carte
           </span>
-          <span id="hud-timer" class="px-3 py-0.5 rounded-xl bg-cyan-500/25 border border-cyan-400/40 text-xl sm:text-2xl font-black text-cyan-100 tabular-nums">10s</span>
+          <span id="hud-timer" class="px-3 py-0.5 rounded-xl bg-cyan-500/25 border border-cyan-400/40 text-xl sm:text-2xl font-black text-cyan-100 tabular-nums">20s</span>
         </div>
         <div id="card-timer-bar-wrap" class="w-full h-12 sm:h-16 rounded-2xl bg-slate-950/80 border-2 border-white/25 overflow-hidden relative shadow-inner">
           <div id="card-timer-bar" class="h-full bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-amber-300 transition-all duration-100 relative" style="width: 100%">
@@ -774,7 +769,7 @@
           <div id="frac-streak-badge" class="hidden whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-xl bg-fuchsia-500/25 border border-fuchsia-400/40 text-xs font-extrabold text-fuchsia-200">
             🔥 Série ×<span id="frac-streak">0</span>
           </div>
-          <span id="frac-timer" class="ml-auto px-2.5 sm:px-3 py-0.5 rounded-xl bg-cyan-500/25 border border-cyan-400/40 text-sm sm:text-base font-black text-cyan-100 tabular-nums">1:30</span>
+          <span id="frac-timer" class="ml-auto px-2.5 sm:px-3 py-0.5 rounded-xl bg-cyan-500/25 border border-cyan-400/40 text-sm sm:text-base font-black text-cyan-100 tabular-nums">3:00</span>
         </div>
         <button id="btn-frac-quit" type="button" class="shrink-0 text-xs font-semibold text-purple-200/75 hover:text-white px-2.5 py-1.5 rounded-lg hover:bg-white/10 transition">
           Quitter
@@ -793,7 +788,7 @@
       <div class="h-12 sm:h-16 shrink-0" aria-hidden="true"></div>
     </section>
 
-    <!-- VIEW 3: RESULTS & QR CODE -->
+    <!-- VIEW 3: RESULTS -->
     <section id="view-results" class="hidden flex-1 flex flex-col justify-center">
       <div class="glass rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
         <div data-anim class="flex items-center justify-center gap-3 mb-4">
@@ -825,16 +820,13 @@
           </div>
         </div>
 
-        <!-- Prize & QR Code Box (Shown when Goal Reached) -->
+        <!-- Prize Box (Shown when Goal Reached) -->
         <div id="win-prize-box" data-anim class="hidden glass-strong rounded-3xl p-5 border border-amber-400/40 mb-6">
           <div class="text-xs uppercase tracking-wider font-extrabold text-amber-300 mb-1">🎁 Prix débloqué</div>
           <div id="win-prize-name" class="text-lg sm:text-xl font-black text-white mb-4">Surprise spéciale</div>
 
-          <div class="bg-white rounded-2xl p-4 inline-block shadow-inner">
-            <div id="qrcode-box" class="flex items-center justify-center min-w-[164px] min-h-[164px]"></div>
-          </div>
-          <p class="text-xs text-purple-200/85 mt-3 max-w-md mx-auto">
-            Scanne ce QR code avec un téléphone pour afficher le <strong>certificat de récompense</strong>, ou clique sur le bouton ci-dessous.
+          <p class="text-xs text-purple-200/85 max-w-md mx-auto">
+            Affiche ton <strong>certificat de récompense</strong> ou copie son lien pour le garder.
           </p>
           <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
             <button id="btn-open-completion" type="button"
@@ -850,7 +842,7 @@
 
         <!-- Try Again Hint (Shown when Goal Not Reached) -->
         <div id="lose-hint-box" data-anim class="hidden rounded-2xl p-4 bg-rose-500/15 border border-rose-400/30 text-sm text-rose-100 mb-6">
-          Il faut au moins <strong>80 % de bonnes réponses</strong> pour débloquer le prix et le QR code. Tu y es presque !
+          Il faut au moins <strong>80 % de bonnes réponses</strong> pour débloquer le prix et le certificat. Tu y es presque !
         </div>
 
         <!-- Mistakes Review -->
@@ -1211,16 +1203,16 @@
       // ---------- STATE ----------
       const STORAGE_KEY = 'flashmath_defi_v1';
       const DIFF_CONFIG = {
-        easy: { label: 'Échauffement', maxTable: 9, count: 12, seconds: 15 },
-        medium: { label: 'Défi Collège', maxTable: 12, count: 15, seconds: 10 },
-        turbo: { label: 'Mode Turbo', maxTable: 15, count: 20, seconds: 7 }
+        easy: { label: 'Échauffement', maxTable: 9, count: 12, seconds: 30 },
+        medium: { label: 'Défi Collège', maxTable: 12, count: 15, seconds: 20 },
+        turbo: { label: 'Mode Turbo', maxTable: 15, count: 20, seconds: 14 }
       };
 
       // Fraction Match levels. sizes = how many equal fractions are in each family.
       const FRAC_LEVELS = {
-        easy: { label: 'Petit jardin', cols: 4, rows: 3, sizes: [3, 3, 3, 3], maxDen: 12, seconds: 90 },
-        medium: { label: 'Grand défi', cols: 10, rows: 4, sizes: Array(10).fill(4), maxDen: 28, seconds: 240 },
-        turbo: { label: 'Méga grille', cols: 12, rows: 6, sizes: Array(12).fill(3).concat(Array(9).fill(4)), maxDen: 36, seconds: 480 }
+        easy: { label: 'Petit jardin', cols: 4, rows: 3, sizes: [3, 3, 3, 3], maxDen: 12, seconds: 180 },
+        medium: { label: 'Grand défi', cols: 10, rows: 4, sizes: Array(10).fill(4), maxDen: 24, seconds: 480 },
+        turbo: { label: 'Méga grille', cols: 12, rows: 6, sizes: Array(12).fill(3).concat(Array(9).fill(4)), maxDen: 24, seconds: 960 }
       };
 
       const state = {
@@ -1762,7 +1754,7 @@
         }, 1050);
       }
 
-      // ---------- RESULTS & QR CODE ----------
+      // ---------- RESULTS ----------
       function buildCompletionUrl() {
         const r = state.result || {};
         const base = window.location.href.split('?')[0].split('#')[0];
@@ -1777,25 +1769,6 @@
           jeu: r.game || 'flash'
         });
         return `${base}?${params.toString()}`;
-      }
-
-      function renderQrCode(url) {
-        const box = $('qrcode-box');
-        box.innerHTML = '';
-        if (typeof window.QRCode === 'function') {
-          try {
-            new window.QRCode(box, {
-              text: url,
-              width: 164,
-              height: 164,
-              colorDark: '#1e1b4b',
-              colorLight: '#ffffff',
-              correctLevel: window.QRCode.CorrectLevel.M
-            });
-            return;
-          } catch (e) {}
-        }
-        box.innerHTML = '<div class="text-xs text-slate-700 font-semibold p-3">QR code disponible en ligne</div>';
       }
 
       function finishGame() {
@@ -1820,7 +1793,7 @@
           modeLabel: DIFF_CONFIG[state.diff].label,
           winSubtitle: `${state.correctCount} bonnes réponses sur ${total} en ${state.totalTimeSec} secondes.`,
           loseSubtitle: `${state.correctCount} bonnes réponses sur ${total} (${pct} %).`,
-          loseHint: 'Il faut au moins <strong>80 % de bonnes réponses</strong> pour débloquer le prix et le QR code. Tu y es presque !',
+          loseHint: 'Il faut au moins <strong>80 % de bonnes réponses</strong> pour débloquer le prix et le certificat. Tu y es presque !',
           mistakesHtml: state.mistakes.map((m) =>
             `<div class="glass-strong rounded-xl px-3.5 py-2 flex items-center justify-between text-xs">
               <span class="font-bold text-white">${m.prompt} = <span class="text-emerald-300">${m.answer}</span></span>
@@ -1853,7 +1826,6 @@
           $('lose-hint-box').classList.add('hidden');
           $('win-prize-name').textContent = `🎁 ${state.prizeText}`;
           state.completionUrl = buildCompletionUrl();
-          renderQrCode(state.completionUrl);
         } else {
           $('result-badge').textContent = '💪';
           $('result-title').textContent = 'Presque !';
@@ -2283,7 +2255,7 @@
           modeLabel: `Fractions • ${cfg.label}`,
           winSubtitle: `${fg.found} familles trouvées sur ${fg.total} en ${timeSec} secondes, ${errText}.`,
           loseSubtitle: `${fg.found} familles trouvées sur ${fg.total} (${pct} %), ${errText}.`,
-          loseHint: 'Il faut trouver au moins <strong>80 % des familles</strong> avant la fin du chrono pour débloquer le prix et le QR code. Tu y es presque !',
+          loseHint: 'Il faut trouver au moins <strong>80 % des familles</strong> avant la fin du chrono pour débloquer le prix et le certificat. Tu y es presque !',
           mistakesHtml: fg.mistakes.map((m) =>
             `<div class="glass-strong rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs">
               <span class="font-bold text-white">${simp(m.a)}</span>
