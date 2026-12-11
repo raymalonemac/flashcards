@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FlashMath Défi — Multiplications &amp; Divisions</title>
+  <title>FlashMath Défi — Multiplications, Divisions &amp; Fractions</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -178,8 +178,299 @@
       margin: 0 auto;
       border-radius: 12px;
     }
+    /* ---------- Drifting math glyphs in the sky ---------- */
+    .sky-glyph {
+      position: absolute;
+      font-weight: 900;
+      color: var(--gc, #f5d0fe);
+      opacity: 0.14;
+      animation: glyphDrift var(--dur, 22s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes glyphDrift {
+      0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+      50% { transform: translate(var(--gx, 30px), var(--gy, -40px)) rotate(10deg); }
+    }
+
+    /* ---------- View & menu transitions ---------- */
+    .view-enter { animation: viewIn 0.5s cubic-bezier(0.2, 1.1, 0.3, 1) both; }
+    .view-leave { animation: viewOut 0.2s ease-in both; pointer-events: none; }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.97); filter: blur(6px); }
+      to { opacity: 1; transform: none; filter: none; }
+    }
+    @keyframes viewOut {
+      to { opacity: 0; transform: translateY(-12px) scale(0.98); filter: blur(4px); }
+    }
+    .anim-rise {
+      animation: riseIn 0.6s cubic-bezier(0.2, 1.35, 0.4, 1) both;
+      animation-delay: calc(var(--i, 0) * 60ms + 80ms);
+    }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(26px) scale(0.92); }
+      to { opacity: 1; transform: none; }
+    }
+    .panel-in-right { animation: panelSlideR 0.45s cubic-bezier(0.2, 1.2, 0.3, 1) both; }
+    .panel-in-left { animation: panelSlideL 0.45s cubic-bezier(0.2, 1.2, 0.3, 1) both; }
+    @keyframes panelSlideR { from { opacity: 0; transform: translateX(46px) rotate(1.5deg); } to { opacity: 1; transform: none; } }
+    @keyframes panelSlideL { from { opacity: 0; transform: translateX(-46px) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
+
+    .app-modal.modal-enter { animation: backdropIn 0.25s ease both; }
+    .app-modal.modal-enter > div { animation: panelIn 0.55s cubic-bezier(0.2, 1.4, 0.35, 1) both; }
+    .app-modal.modal-leave { animation: backdropOut 0.2s ease both; pointer-events: none; }
+    .app-modal.modal-leave > div { animation: panelOut 0.2s ease-in both; }
+    @keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes backdropOut { to { opacity: 0; } }
+    @keyframes panelIn {
+      from { opacity: 0; transform: perspective(900px) translateY(40px) scale(0.82) rotateX(18deg); }
+      60% { opacity: 1; }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes panelOut { to { opacity: 0; transform: translateY(18px) scale(0.9); } }
+
+    .btn-fx { transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.2s, filter 0.2s, background-color 0.2s; }
+    .btn-fx:hover { transform: translateY(-3px); }
+    .btn-fx:active { transform: translateY(1px) scale(0.96); }
+    .jelly { animation: jelly 0.55s cubic-bezier(0.3, 1.6, 0.5, 1); }
+    @keyframes jelly {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.09, 0.9); }
+      55% { transform: scale(0.95, 1.06); }
+      75% { transform: scale(1.03, 0.98); }
+      100% { transform: scale(1); }
+    }
+    .shimmer { position: relative; overflow: hidden; }
+    .shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.38) 50%, transparent 70%);
+      transform: translateX(-100%);
+      animation: shimmerSweep 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmerSweep { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    .game-icon { transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+    .game-btn.is-active .game-icon { animation: iconBob 2.4s ease-in-out infinite; }
+    @keyframes iconBob {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-5px) rotate(6deg); }
+    }
+    .toast-in { animation: toastIn 0.45s cubic-bezier(0.2, 1.4, 0.35, 1) both; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 24px) scale(0.85); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .badge-spin { animation: badgeSpin 0.9s cubic-bezier(0.2, 1.4, 0.35, 1) both; animation-delay: 0.15s; }
+    @keyframes badgeSpin {
+      from { opacity: 0; transform: scale(0.2) rotate(-200deg); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* ---------- Wide shell for the fraction grid ---------- */
+    #app-shell.shell-wide {
+      max-width: 80rem;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* ---------- Fraction Match cards ---------- */
+    #frac-grid { display: grid; justify-content: center; align-content: center; }
+    .frac-card {
+      position: relative;
+      border-radius: var(--radius, 14px);
+      background: linear-gradient(150deg, var(--c1), var(--c2));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+      transition: transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.2s, opacity 0.3s;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+    .frac-card::before {
+      content: '';
+      position: absolute;
+      inset: 3px 3px 52% 3px;
+      border-radius: calc(var(--radius, 14px) - 3px) calc(var(--radius, 14px) - 3px) 40% 40%;
+      background: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+    @media (hover: hover) {
+      .frac-card:hover { transform: translateY(-3px) scale(1.03); }
+    }
+    .frac {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-weight: 900;
+      line-height: 1;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+      font-variant-numeric: tabular-nums;
+    }
+    .frac .bar {
+      align-self: stretch;
+      margin: 0.12em -0.15em;
+      height: max(2px, 0.1em);
+      background: #fff;
+      border-radius: 2px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+    .frac-card.is-selected {
+      transform: translateY(-5px) scale(1.08);
+      box-shadow: 0 0 0 3px #ffffff, 0 0 26px 5px var(--c1), 0 12px 22px rgba(0, 0, 0, 0.45);
+      z-index: 2;
+      animation: selWiggle 1.1s ease-in-out infinite;
+    }
+    @keyframes selWiggle { 0%, 100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
+    .frac-card.is-wrong {
+      animation: wrongShake 0.45s ease both;
+      box-shadow: 0 0 0 3px #fb7185, 0 0 26px 4px #f43f5e;
+      filter: saturate(0.6) brightness(0.9);
+    }
+    @keyframes wrongShake {
+      0%, 100% { translate: 0 0; }
+      20% { translate: -8px 0; }
+      40% { translate: 8px 0; }
+      60% { translate: -5px 0; }
+      80% { translate: 5px 0; }
+    }
+    .frac-card.is-matched { animation: matchPop 0.62s cubic-bezier(0.3, 1.5, 0.5, 1) both; pointer-events: none; z-index: 3; }
+    @keyframes matchPop {
+      0% { transform: translateY(-5px) scale(1.08); }
+      35% { transform: scale(1.32) rotate(-10deg); filter: brightness(1.5); }
+      100% { transform: scale(0) rotate(30deg); opacity: 0; }
+    }
+    .frac-card.is-gone {
+      background: none;
+      box-shadow: none;
+      border: 2px dashed rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+      animation: ghostIn 0.4s ease both;
+    }
+    .frac-card.is-gone > *, .frac-card.is-gone::before { display: none; }
+    @keyframes ghostIn { from { opacity: 0; } to { opacity: 1; } }
+    .frac-card.deal { animation: dealIn 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) both; animation-delay: var(--d, 0ms); }
+    @keyframes dealIn {
+      from { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)) scale(0.15) rotate(var(--rot, 0deg)); }
+      to { opacity: 1; transform: none; }
+    }
+    .float-pts {
+      position: fixed;
+      z-index: 70;
+      pointer-events: none;
+      font-weight: 900;
+      font-size: 22px;
+      color: #fde68a;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+      animation: floatUp 1.1s ease-out forwards;
+    }
+    .float-pts.neg { color: #fda4af; }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+      20% { opacity: 1; transform: translate(-50%, -70%) scale(1.2); }
+      100% { opacity: 0; transform: translate(-50%, -200%) scale(1); }
+    }
+    .frac-timer-fill {
+      background: linear-gradient(90deg, #22d3ee, #e879f9, #fcd34d);
+      transition: width 0.12s linear;
+    }
+    .frac-timer-fill.urgent { background: linear-gradient(90deg, #f43f5e, #f97316, #fbbf24); }
+
+    /* ---------- Fredja, the roaming mascot ---------- */
+    #fredja {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 9; /* just under #app-shell (z 10) so pop-ups cover her; she never walks over panels anyway */
+      width: var(--fs, 64px);
+      height: var(--fs, 64px);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s;
+      will-change: transform;
+    }
+    #fredja.on { opacity: 1; }
+    #fredja::after {
+      content: '';
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      bottom: -2px;
+      height: 10%;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.35);
+      filter: blur(2px);
+      z-index: -1;
+    }
+    #fredja .fj-flip { width: 100%; height: 100%; transition: transform 0.25s ease; }
+    #fredja.face-left .fj-flip { transform: scaleX(-1); }
+    #fredja .fj-body {
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 92%;
+      animation: mascotFloat 3.6s ease-in-out infinite;
+      filter: drop-shadow(0 6px 14px rgba(192, 132, 252, 0.35));
+    }
+    #fredja.walking .fj-body { animation: fjHop 0.42s ease-in-out infinite; }
+    #fredja.cheer .fj-body { animation: fjCheer 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 2; }
+    #fredja.sad .fj-body { animation: fjSad 0.5s ease-in-out 2; }
+    #fredja.poof .fj-flip { animation: fjPoof 0.55s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+    @keyframes fjHop {
+      0%, 100% { transform: translateY(0) rotate(-5deg) scaleY(0.97); }
+      50% { transform: translateY(-14%) rotate(5deg) scaleY(1.03); }
+    }
+    @keyframes fjCheer {
+      0%, 100% { transform: none; }
+      40% { transform: translateY(-38%) scale(1.14) rotate(-14deg); }
+      70% { transform: translateY(0) rotate(10deg) scaleY(0.9); }
+    }
+    @keyframes fjSad {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(-10deg) translateY(4%); }
+      75% { transform: rotate(10deg) translateY(4%); }
+    }
+    @keyframes fjPoof {
+      from { opacity: 0; transform: scale(0) rotate(-180deg); }
+      to { opacity: 1; transform: none; }
+    }
+    #fredja.face-left.poof .fj-flip { animation-name: fjPoofLeft; }
+    @keyframes fjPoofLeft {
+      from { opacity: 0; transform: scaleX(-1) scale(0) rotate(180deg); }
+      to { opacity: 1; transform: scaleX(-1); }
+    }
+    #fredja .fj-bubble {
+      position: absolute;
+      left: var(--bl, 0px);
+      top: var(--bt, -30px);
+      transform: scale(0.5);
+      transform-origin: var(--bo, 50% 100%);
+      opacity: 0;
+      white-space: nowrap;
+      background: #ffffff;
+      color: #3b0764;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.2s;
+    }
+    #fredja .fj-bubble.show { opacity: 1; transform: scale(1); }
+
     @media (prefers-reduced-motion: reduce) {
-      .sky-star, .magic-sparkle, .shooting-star, .animate-mascot {
+      .sky-star, .magic-sparkle, .shooting-star, .animate-mascot, .sky-glyph,
+      .view-enter, .view-leave, .anim-rise, .panel-in-right, .panel-in-left, .jelly, .shimmer::after,
+      .frac-card.deal, .frac-card.is-selected, .badge-spin, .toast-in,
+      #fredja .fj-body, #fredja .fj-flip,
+      .app-modal.modal-enter, .app-modal.modal-enter > div, .app-modal.modal-leave, .app-modal.modal-leave > div {
         animation: none !important;
       }
     }
@@ -192,14 +483,14 @@
   <div id="app-shell" class="max-w-3xl mx-auto px-4 py-4 sm:py-7 min-h-screen flex flex-col">
 
     <!-- Top Navigation Bar -->
-    <header class="flex items-center justify-between gap-3 mb-5">
+    <header data-fredja-avoid class="flex items-center justify-between gap-3 mb-5">
       <button id="btn-home-logo" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-fuchsia-500 via-purple-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-fuchsia-500/25 group-hover:scale-105 transition-transform">
           <span class="text-lg font-black text-white">×÷</span>
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">FlashMath Défi</h1>
-          <p class="text-xs text-purple-200/80">Multiplications &amp; Divisions</p>
+          <p class="text-xs text-purple-200/80">Multiplications, divisions &amp; fractions</p>
         </div>
       </button>
 
@@ -218,10 +509,10 @@
     </header>
 
     <!-- VIEW 1: HOME / SETUP -->
-    <main id="view-home" class="flex-1 flex flex-col justify-center animate-pop">
+    <main id="view-home" class="flex-1 flex flex-col justify-center">
       <div class="glass rounded-3xl p-5 sm:p-8 shadow-2xl">
         <!-- Hero Banner with Chocolate Point Siamese Teddy Bear Mascot -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-white/10">
+        <div data-anim class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-white/10">
           <div class="flex-1">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/30 mb-3">
               ✨ Défi chrono &amp; série
@@ -230,7 +521,7 @@
               Prête à battre le chrono<span id="home-player-greeting"></span> ?
             </h2>
             <p class="text-sm text-purple-200/90 mt-1.5">
-              Réussis au moins <strong class="text-cyan-300">80 % des cartes</strong> avant la fin du temps pour débloquer ton prix et ton QR code de victoire !
+              Réussis au moins <strong class="text-cyan-300">80 % du défi</strong> avant la fin du temps pour débloquer ton prix et ton QR code de victoire !
             </p>
             <div class="mt-3 inline-flex items-center gap-2 glass-strong rounded-2xl px-3.5 py-2 border border-amber-400/30">
               <span class="text-xs uppercase tracking-wider text-amber-300 font-bold">Objectif Prix :</span>
@@ -241,14 +532,44 @@
           <div class="flex flex-col items-center shrink-0">
             <div id="mascot-home" class="w-32 h-32 sm:w-36 sm:h-36 animate-mascot drop-shadow-[0_10px_24px_rgba(192,132,252,0.35)]"></div>
             <div class="mt-1 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-amber-200">
-              🐾 Moka, ton ourson siamois
+              🐾 Fredja, ton ourson siamois
             </div>
           </div>
         </div>
 
+        <!-- Game Picker -->
+        <div class="mb-5" data-anim>
+          <label class="block text-xs font-bold uppercase tracking-wider text-purple-200/80 mb-2.5">1. Choisis ton jeu</label>
+          <div class="grid grid-cols-2 gap-2.5" id="game-selector">
+            <button type="button" data-game="flash" class="game-btn btn-fx p-3.5 rounded-2xl text-left border">
+              <div class="flex items-center gap-3">
+                <span class="game-icon w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-fuchsia-500 to-purple-600 flex items-center justify-center text-lg font-black text-white shadow-lg">×÷</span>
+                <span>
+                  <span class="block font-extrabold text-sm sm:text-base">Cartes éclair</span>
+                  <span class="block text-xs text-purple-200/80 mt-0.5">Multiplications &amp; divisions</span>
+                </span>
+              </div>
+            </button>
+            <button type="button" data-game="frac" class="game-btn btn-fx p-3.5 rounded-2xl text-left border relative">
+              <span class="absolute -top-2 right-2 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow">Nouveau</span>
+              <div class="flex items-center gap-3">
+                <span class="game-icon w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-cyan-400 to-emerald-500 flex flex-col items-center justify-center text-white font-black leading-none shadow-lg">
+                  <span class="text-xs">1</span><span class="w-4 h-[2px] bg-white rounded my-[2px]"></span><span class="text-xs">2</span>
+                </span>
+                <span>
+                  <span class="block font-extrabold text-sm sm:text-base">Fractions jumelles</span>
+                  <span class="block text-xs text-purple-200/80 mt-0.5">Trouve les fractions égales</span>
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- FlashMath setup panel -->
+        <div id="panel-flash">
         <!-- Operation Selector -->
-        <div class="mb-5">
-          <label class="block text-xs font-bold uppercase tracking-wider text-purple-200/80 mb-2.5">1. Choisis ton opération</label>
+        <div class="mb-5" data-anim>
+          <label class="block text-xs font-bold uppercase tracking-wider text-purple-200/80 mb-2.5">2. Choisis ton opération</label>
           <div class="grid grid-cols-3 gap-2.5" id="op-selector">
             <button type="button" data-op="mul" class="op-btn py-3 px-3 rounded-2xl text-sm font-bold border transition text-center bg-white/5 border-white/10 text-purple-100 hover:bg-white/10">
               <div class="text-xl mb-0.5">×</div>
@@ -266,8 +587,8 @@
         </div>
 
         <!-- Difficulty Selector -->
-        <div class="mb-6">
-          <label class="block text-xs font-bold uppercase tracking-wider text-purple-200/80 mb-2.5">2. Niveau de défi</label>
+        <div class="mb-6" data-anim>
+          <label class="block text-xs font-bold uppercase tracking-wider text-purple-200/80 mb-2.5">3. Niveau de défi</label>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="diff-selector">
             <button type="button" data-diff="easy" class="diff-btn p-3.5 rounded-2xl text-left border transition bg-white/5 border-white/10 text-purple-100 hover:bg-white/10">
               <div class="flex items-center justify-between">
@@ -292,16 +613,48 @@
             </button>
           </div>
         </div>
+        </div>
+
+        <!-- Fraction Match setup panel -->
+        <div id="panel-frac" class="hidden">
+          <div class="mb-6" data-anim>
+            <label class="block text-xs font-bold uppercase tracking-wider text-purple-200/80 mb-2.5">2. Choisis ta grille</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="frac-level-selector">
+              <button type="button" data-flevel="easy" class="frac-lvl-btn p-3.5 rounded-2xl text-left border">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm">🌱 Petit jardin</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 font-semibold">4 × 3</span>
+                </div>
+                <p class="text-xs text-purple-200/75 mt-1">12 cartes • familles de 3 • 1 min 30</p>
+              </button>
+              <button type="button" data-flevel="medium" class="frac-lvl-btn p-3.5 rounded-2xl text-left border">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm">🔥 Grand défi</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-400/25 text-cyan-200 font-semibold">10 × 4</span>
+                </div>
+                <p class="text-xs text-purple-200/75 mt-1">40 cartes • familles de 4 • 4 min</p>
+              </button>
+              <button type="button" data-flevel="turbo" class="frac-lvl-btn p-3.5 rounded-2xl text-left border">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-sm">🚀 Méga grille</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full bg-rose-400/25 text-rose-200 font-semibold">12 × 6</span>
+                </div>
+                <p class="text-xs text-purple-200/75 mt-1">72 cartes • familles de 3 ou 4 • 8 min</p>
+              </button>
+            </div>
+            <p class="text-xs text-purple-200/70 mt-3">Exemple de famille : <strong class="text-white">1/2 = 2/4 = 3/6</strong>. Touche toutes les cartes d'une même famille pour la faire exploser !</p>
+          </div>
+        </div>
 
         <!-- Best Record Strip -->
-        <div id="best-record-bar" class="hidden mb-5 px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-purple-200">
+        <div id="best-record-bar" data-anim class="hidden mb-5 px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-purple-200">
           <span>🏆 Meilleur score : <strong id="best-score-val" class="text-amber-300">0</strong> pts</span>
           <span>🔥 Meilleure série : <strong id="best-streak-val" class="text-fuchsia-300">0</strong></span>
         </div>
 
         <!-- Start Button -->
-        <button id="btn-start" type="button"
-          class="w-full py-4 rounded-2xl font-extrabold text-base sm:text-lg text-white bg-gradient-to-r from-fuchsia-500 via-purple-500 to-cyan-500 hover:brightness-110 active:scale-[0.99] transition shadow-xl shadow-fuchsia-500/30 flex items-center justify-center gap-2">
+        <button id="btn-start" type="button" data-anim
+          class="shimmer btn-fx w-full py-4 rounded-2xl font-extrabold text-base sm:text-lg text-white bg-gradient-to-r from-fuchsia-500 via-purple-500 to-cyan-500 hover:brightness-110 active:scale-[0.99] transition shadow-xl shadow-fuchsia-500/30 flex items-center justify-center gap-2">
           <span>Lancer le défi</span>
           <span>→</span>
         </button>
@@ -309,11 +662,10 @@
     </main>
 
     <!-- VIEW 2: GAMEPLAY -->
-    <section id="view-game" class="hidden flex-1 flex flex-col justify-between gap-3 animate-pop">
+    <section id="view-game" class="hidden flex-1 flex flex-col justify-between gap-3">
       <!-- HUD + Mascot Companion -->
-      <div class="glass rounded-2xl p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div data-fredja-avoid data-anim class="glass rounded-2xl p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 sm:gap-3">
-          <div id="mascot-game" class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 animate-mascot"></div>
           <div class="flex flex-wrap items-center gap-2">
             <span id="hud-progress" class="px-3 py-1 rounded-xl bg-white/10 text-xs sm:text-sm font-bold text-white">1 / 15</span>
             <div class="flex items-center gap-1 text-xs sm:text-sm font-bold text-amber-300">
@@ -323,9 +675,6 @@
             <div id="hud-streak-badge" class="hidden px-2.5 py-1 rounded-xl bg-fuchsia-500/25 border border-fuchsia-400/40 text-xs font-extrabold text-fuchsia-200">
               🔥 Série ×<span id="hud-streak">0</span>
             </div>
-            <span id="mascot-game-msg" class="hidden md:inline-block px-2.5 py-1 rounded-xl bg-white/10 text-xs font-semibold text-amber-200">
-              C'est parti ! ✨
-            </span>
           </div>
         </div>
 
@@ -335,12 +684,12 @@
       </div>
 
       <!-- Card Deck Progress Bar -->
-      <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+      <div data-anim class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
         <div id="progress-bar" class="h-full bg-gradient-to-r from-fuchsia-500 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
       </div>
 
       <!-- HUGE COUNTDOWN BAR -->
-      <div id="huge-timer-box" class="glass-strong rounded-3xl p-3 sm:p-4 border-2 border-cyan-400/45 shadow-2xl shadow-cyan-500/20">
+      <div id="huge-timer-box" data-fredja-avoid data-anim class="glass-strong rounded-3xl p-3 sm:p-4 border-2 border-cyan-400/45 shadow-2xl shadow-cyan-500/20">
         <div class="flex items-center justify-between mb-1.5 px-1">
           <span class="text-xs sm:text-sm font-black uppercase tracking-wider text-cyan-200 flex items-center gap-1.5">
             ⏳ Chrono de la carte
@@ -360,7 +709,7 @@
       </div>
 
       <!-- Flashcard -->
-      <div class="card-scene w-full my-auto">
+      <div class="card-scene w-full my-auto" data-fredja-avoid data-anim>
         <div id="flashcard-inner" class="card-inner">
           <!-- Front -->
           <div class="card-face glass rounded-3xl p-5 sm:p-7 shadow-2xl text-center">
@@ -406,25 +755,58 @@
         </div>
       </div>
 
-      <div class="text-center text-xs text-purple-200/65">
+      <div class="text-center text-xs text-purple-200/65" data-anim>
         Astuce : utilise le pavé numérique tactile ou ton clavier (<kbd class="px-1.5 py-0.5 rounded bg-white/10 text-purple-100 font-mono">Entrée</kbd>)
       </div>
+      <!-- Open strip where Fredja can always walk -->
+      <div class="h-14 sm:h-16 shrink-0" aria-hidden="true"></div>
+    </section>
+
+    <!-- VIEW 2b: FRACTION MATCH -->
+    <section id="view-frac" class="hidden flex-1 min-h-0 flex flex-col gap-2.5">
+      <div data-fredja-avoid data-anim class="glass rounded-2xl p-2.5 sm:p-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
+          <span id="frac-progress" class="px-2.5 sm:px-3 py-1 rounded-xl whitespace-nowrap bg-white/10 text-xs sm:text-sm font-bold text-white">Familles 0 / 4</span>
+          <div class="flex items-center gap-1 text-xs sm:text-sm font-bold text-amber-300">
+            <span>⭐</span>
+            <span id="frac-score">0</span>
+          </div>
+          <div id="frac-streak-badge" class="hidden whitespace-nowrap px-2 sm:px-2.5 py-1 rounded-xl bg-fuchsia-500/25 border border-fuchsia-400/40 text-xs font-extrabold text-fuchsia-200">
+            🔥 Série ×<span id="frac-streak">0</span>
+          </div>
+          <span id="frac-timer" class="ml-auto px-2.5 sm:px-3 py-0.5 rounded-xl bg-cyan-500/25 border border-cyan-400/40 text-sm sm:text-base font-black text-cyan-100 tabular-nums">1:30</span>
+        </div>
+        <button id="btn-frac-quit" type="button" class="shrink-0 text-xs font-semibold text-purple-200/75 hover:text-white px-2.5 py-1.5 rounded-lg hover:bg-white/10 transition">
+          Quitter
+        </button>
+        <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+          <div id="frac-timer-bar" class="h-full rounded-full frac-timer-fill" style="width: 100%"></div>
+        </div>
+      </div>
+      <p data-anim class="text-center text-xs sm:text-sm text-purple-200/85 shrink-0">
+        Touche toutes les fractions <strong class="text-cyan-300">de même valeur</strong><span class="hidden sm:inline"> — comme <strong class="text-white">1/2 = 2/4 = 3/6</strong></span>
+      </p>
+      <div id="frac-grid-wrap" class="flex-1 min-h-0 relative flex items-center justify-center">
+        <div id="frac-grid" data-fredja-avoid role="group" aria-label="Grille de fractions"></div>
+      </div>
+      <!-- Open strip where Fredja can always walk -->
+      <div class="h-12 sm:h-16 shrink-0" aria-hidden="true"></div>
     </section>
 
     <!-- VIEW 3: RESULTS & QR CODE -->
-    <section id="view-results" class="hidden flex-1 flex flex-col justify-center animate-pop">
+    <section id="view-results" class="hidden flex-1 flex flex-col justify-center">
       <div class="glass rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
-        <div class="flex items-center justify-center gap-3 mb-4">
+        <div data-anim class="flex items-center justify-center gap-3 mb-4">
           <div id="mascot-result" class="w-20 h-20 animate-mascot"></div>
-          <div id="result-badge" class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-fuchsia-500 text-3xl shadow-lg">
+          <div id="result-badge" class="badge-spin inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-fuchsia-500 text-3xl shadow-lg">
             🏆
           </div>
         </div>
-        <h2 id="result-title" class="text-2xl sm:text-3xl font-black text-white">Défi réussi !</h2>
-        <p id="result-subtitle" class="text-sm text-purple-200/90 mt-1.5"></p>
+        <h2 id="result-title" data-anim class="text-2xl sm:text-3xl font-black text-white">Défi réussi !</h2>
+        <p id="result-subtitle" data-anim class="text-sm text-purple-200/90 mt-1.5"></p>
 
         <!-- Stats Grid -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6" data-anim>
           <div class="glass-strong rounded-2xl p-3">
             <div class="text-xs text-purple-200/75 font-semibold">Réussite</div>
             <div id="stat-accuracy" class="text-xl font-black text-emerald-300 mt-0.5">0%</div>
@@ -444,7 +826,7 @@
         </div>
 
         <!-- Prize & QR Code Box (Shown when Goal Reached) -->
-        <div id="win-prize-box" class="hidden glass-strong rounded-3xl p-5 border border-amber-400/40 mb-6">
+        <div id="win-prize-box" data-anim class="hidden glass-strong rounded-3xl p-5 border border-amber-400/40 mb-6">
           <div class="text-xs uppercase tracking-wider font-extrabold text-amber-300 mb-1">🎁 Prix débloqué</div>
           <div id="win-prize-name" class="text-lg sm:text-xl font-black text-white mb-4">Surprise spéciale</div>
 
@@ -456,35 +838,35 @@
           </p>
           <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
             <button id="btn-open-completion" type="button"
-              class="px-4 py-2.5 rounded-xl font-bold text-sm bg-amber-400 text-slate-950 hover:bg-amber-300 transition shadow-md">
+              class="btn-fx px-4 py-2.5 rounded-xl font-bold text-sm bg-amber-400 text-slate-950 hover:bg-amber-300 transition shadow-md">
               🎟️ Afficher le certificat
             </button>
             <button id="btn-copy-link" type="button"
-              class="px-4 py-2.5 rounded-xl font-bold text-sm glass hover:bg-white/15 text-white transition">
+              class="btn-fx px-4 py-2.5 rounded-xl font-bold text-sm glass hover:bg-white/15 text-white transition">
               🔗 Copier le lien
             </button>
           </div>
         </div>
 
         <!-- Try Again Hint (Shown when Goal Not Reached) -->
-        <div id="lose-hint-box" class="hidden rounded-2xl p-4 bg-rose-500/15 border border-rose-400/30 text-sm text-rose-100 mb-6">
+        <div id="lose-hint-box" data-anim class="hidden rounded-2xl p-4 bg-rose-500/15 border border-rose-400/30 text-sm text-rose-100 mb-6">
           Il faut au moins <strong>80 % de bonnes réponses</strong> pour débloquer le prix et le QR code. Tu y es presque !
         </div>
 
         <!-- Mistakes Review -->
-        <div id="mistakes-wrap" class="hidden text-left mb-6">
+        <div id="mistakes-wrap" data-anim class="hidden text-left mb-6">
           <h4 class="text-xs font-bold uppercase tracking-wider text-purple-200/80 mb-2">À revoir rapidement</h4>
           <div id="mistakes-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
         </div>
 
         <!-- Actions -->
-        <div class="flex flex-col sm:flex-row gap-3">
+        <div data-anim class="flex flex-col sm:flex-row gap-3">
           <button id="btn-replay" type="button"
-            class="flex-1 py-3.5 rounded-2xl font-extrabold text-white bg-gradient-to-r from-fuchsia-500 to-cyan-500 hover:brightness-110 transition shadow-lg">
+            class="btn-fx flex-1 py-3.5 rounded-2xl font-extrabold text-white bg-gradient-to-r from-fuchsia-500 to-cyan-500 hover:brightness-110 transition shadow-lg">
             🔄 Rejouer
           </button>
           <button id="btn-back-home" type="button"
-            class="flex-1 py-3.5 rounded-2xl font-bold glass hover:bg-white/15 text-white transition">
+            class="btn-fx flex-1 py-3.5 rounded-2xl font-bold glass hover:bg-white/15 text-white transition">
             ⚙️ Changer de mode
           </button>
         </div>
@@ -494,7 +876,7 @@
     <!-- MODAL 1: COMPLETION / PRIZE CERTIFICATE MODAL (?victoire=1 or Button) -->
     <div id="modal-completion" role="dialog" aria-modal="true" aria-labelledby="cert-heading"
       class="app-modal hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-      <div class="glass-strong rounded-3xl p-6 sm:p-8 w-full max-w-lg shadow-2xl text-center border-2 border-amber-400/50 relative animate-pop my-auto">
+      <div class="glass-strong rounded-3xl p-6 sm:p-8 w-full max-w-lg shadow-2xl text-center border-2 border-amber-400/50 relative my-auto">
         <button id="btn-close-completion" type="button" aria-label="Fermer le certificat"
           class="absolute top-4 right-4 w-9 h-9 rounded-xl glass hover:bg-white/20 text-purple-100 hover:text-white text-xl font-bold flex items-center justify-center">×</button>
 
@@ -507,7 +889,7 @@
           Félicitations <span id="cert-name" class="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 to-cyan-300">Championne</span> !
         </h2>
         <p class="text-sm text-purple-100/90 mt-1.5">
-          Tu as relevé le défi FlashMath avec brio et débloqué ta récompense.
+          Tu as relevé le défi <span id="cert-game-name">FlashMath</span> avec brio et débloqué ta récompense.
         </p>
 
         <div class="my-5 glass rounded-3xl p-5 border border-fuchsia-400/40">
@@ -532,11 +914,11 @@
 
         <div class="flex flex-col sm:flex-row gap-2.5">
           <button id="btn-cert-play" type="button"
-            class="flex-1 px-5 py-3 rounded-2xl font-extrabold text-white bg-gradient-to-r from-fuchsia-500 to-cyan-500 hover:brightness-110 transition shadow-lg">
+            class="btn-fx flex-1 px-5 py-3 rounded-2xl font-extrabold text-white bg-gradient-to-r from-fuchsia-500 to-cyan-500 hover:brightness-110 transition shadow-lg">
             🚀 Nouvelle partie
           </button>
           <button id="btn-cert-done" type="button"
-            class="px-5 py-3 rounded-2xl font-bold glass hover:bg-white/15 text-purple-100 transition">
+            class="btn-fx px-5 py-3 rounded-2xl font-bold glass hover:bg-white/15 text-purple-100 transition">
             Fermer
           </button>
         </div>
@@ -546,7 +928,7 @@
     <!-- MODAL 2: SETTINGS MODAL (Customize Player & Prize) -->
     <div id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-heading"
       class="app-modal hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="glass-strong rounded-3xl p-6 w-full max-w-md shadow-2xl border border-white/20 animate-pop">
+      <div class="glass-strong rounded-3xl p-6 w-full max-w-md shadow-2xl border border-white/20">
         <div class="flex items-center justify-between mb-4">
           <h3 id="settings-heading" class="text-lg font-extrabold text-white">🎁 Personnaliser le défi</h3>
           <button id="btn-close-settings" type="button" aria-label="Fermer" class="text-purple-200 hover:text-white text-xl font-bold px-2">×</button>
@@ -566,7 +948,7 @@
             <button type="submit" class="flex-1 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-fuchsia-500 to-cyan-500 text-white hover:brightness-110 transition">
               Enregistrer
             </button>
-            <button id="btn-cancel-settings" type="button" class="px-4 py-2.5 rounded-xl font-bold text-sm glass hover:bg-white/15 text-purple-100 transition">
+            <button id="btn-cancel-settings" type="button" class="btn-fx px-4 py-2.5 rounded-xl font-bold text-sm glass hover:bg-white/15 text-purple-100 transition">
               Annuler
             </button>
           </div>
@@ -577,17 +959,17 @@
     <!-- MODAL 3: QUIT CONFIRMATION MODAL -->
     <div id="modal-quit" role="dialog" aria-modal="true" aria-labelledby="quit-heading"
       class="app-modal hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="glass-strong rounded-3xl p-6 w-full max-w-sm shadow-2xl border border-white/20 text-center animate-pop">
+      <div class="glass-strong rounded-3xl p-6 w-full max-w-sm shadow-2xl border border-white/20 text-center">
         <div class="text-3xl mb-2">🐾</div>
         <h3 id="quit-heading" class="text-lg font-extrabold text-white">Quitter la partie ?</h3>
         <p class="text-sm text-purple-200/85 mt-1.5">Ta progression sur cette série sera perdue.</p>
         <div class="flex gap-2.5 mt-5">
           <button id="btn-confirm-quit" type="button"
-            class="flex-1 py-2.5 rounded-xl font-bold text-sm bg-rose-500/80 hover:bg-rose-500 text-white transition">
+            class="btn-fx flex-1 py-2.5 rounded-xl font-bold text-sm bg-rose-500/80 hover:bg-rose-500 text-white transition">
             Oui, quitter
           </button>
           <button id="btn-cancel-quit" type="button"
-            class="flex-1 py-2.5 rounded-xl font-bold text-sm glass hover:bg-white/15 text-purple-100 transition">
+            class="btn-fx flex-1 py-2.5 rounded-xl font-bold text-sm glass hover:bg-white/15 text-purple-100 transition">
             Continuer
           </button>
         </div>
@@ -658,13 +1040,30 @@
           frag.appendChild(sh);
         }
 
+        const glyphs = ['×', '÷', '½', '¾', '⅓', '=', '+', '¼', '⅔'];
+        const glyphColors = ['#f5d0fe', '#a5f3fc', '#fde68a', '#bbf7d0', '#fbcfe8'];
+        for (let g = 0; g < 14; g++) {
+          const el = document.createElement('span');
+          el.className = 'sky-glyph';
+          el.textContent = glyphs[g % glyphs.length];
+          el.style.left = `${(2 + Math.random() * 94).toFixed(1)}%`;
+          el.style.top = `${(4 + Math.random() * 88).toFixed(1)}%`;
+          el.style.fontSize = `${Math.round(22 + Math.random() * 34)}px`;
+          el.style.setProperty('--gc', glyphColors[g % glyphColors.length]);
+          el.style.setProperty('--gx', `${Math.round(-50 + Math.random() * 100)}px`);
+          el.style.setProperty('--gy', `${Math.round(-60 + Math.random() * 120)}px`);
+          el.style.setProperty('--dur', `${(16 + Math.random() * 16).toFixed(1)}s`);
+          el.style.setProperty('--delay', `${(-Math.random() * 20).toFixed(1)}s`);
+          frag.appendChild(el);
+        }
+
         sky.appendChild(frag);
       }
 
       // ---------- CHOCOLATE POINT SIAMESE TEDDY BEAR MASCOT ----------
       function buildSiameseBearSvg(idPrefix) {
         return `
-          <svg viewBox="0 0 180 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ourson siamois chocolat">
+          <svg viewBox="0 0 180 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fredja, l'ourson siamois chocolat">
             <defs>
               <radialGradient id="${idPrefix}-cream" cx="45%" cy="35%" r="65%">
                 <stop offset="0%" stop-color="#fff9f0" />
@@ -804,15 +1203,9 @@
         });
       }
 
-      function cheerGameMascot(text) {
-        const m = document.getElementById('mascot-game');
-        const msg = document.getElementById('mascot-game-msg');
-        if (msg && text) msg.textContent = text;
-        if (m) {
-          m.classList.remove('animate-mascot-cheer');
-          void m.offsetWidth;
-          m.classList.add('animate-mascot-cheer');
-        }
+      // Fredja (the roaming mascot) is defined further down; this keeps the old call sites working.
+      function cheerGameMascot(text, mood) {
+        if (typeof Fredja !== 'undefined') Fredja.say(text, mood || 'cheer');
       }
 
       // ---------- STATE ----------
@@ -821,6 +1214,13 @@
         easy: { label: 'Échauffement', maxTable: 9, count: 12, seconds: 15 },
         medium: { label: 'Défi Collège', maxTable: 12, count: 15, seconds: 10 },
         turbo: { label: 'Mode Turbo', maxTable: 15, count: 20, seconds: 7 }
+      };
+
+      // Fraction Match levels. sizes = how many equal fractions are in each family.
+      const FRAC_LEVELS = {
+        easy: { label: 'Petit jardin', cols: 4, rows: 3, sizes: [3, 3, 3, 3], maxDen: 12, seconds: 90 },
+        medium: { label: 'Grand défi', cols: 10, rows: 4, sizes: Array(10).fill(4), maxDen: 28, seconds: 240 },
+        turbo: { label: 'Méga grille', cols: 12, rows: 6, sizes: Array(12).fill(3).concat(Array(9).fill(4)), maxDen: 36, seconds: 480 }
       };
 
       const state = {
@@ -844,7 +1244,12 @@
         cardTimerId: null,
         locked: false,
         completionUrl: '',
-        currentView: 'view-home'
+        currentView: 'view-home',
+        game: 'flash',
+        fracLevel: 'easy',
+        fracBestScore: 0,
+        fracBestStreak: 0,
+        result: null
       };
 
       // ---------- AUDIO (Web Audio API) ----------
@@ -907,6 +1312,10 @@
           if (typeof data.bestScore === 'number') state.bestScore = data.bestScore;
           if (typeof data.bestStreak === 'number') state.bestStreak = data.bestStreak;
           if (typeof data.soundOn === 'boolean') state.soundOn = data.soundOn;
+          if (typeof data.fracBestScore === 'number') state.fracBestScore = data.fracBestScore;
+          if (typeof data.fracBestStreak === 'number') state.fracBestStreak = data.fracBestStreak;
+          if (data.game === 'flash' || data.game === 'frac') state.game = data.game;
+          if (FRAC_LEVELS[data.fracLevel]) state.fracLevel = data.fracLevel;
         } catch (e) {}
       }
 
@@ -917,39 +1326,121 @@
             prizeText: state.prizeText,
             bestScore: state.bestScore,
             bestStreak: state.bestStreak,
-            soundOn: state.soundOn
+            soundOn: state.soundOn,
+            fracBestScore: state.fracBestScore,
+            fracBestStreak: state.fracBestStreak,
+            game: state.game,
+            fracLevel: state.fracLevel
           }));
         } catch (e) {}
       }
 
       // ---------- DOM & MODAL HELPERS ----------
       const $ = (id) => document.getElementById(id);
-      const views = ['view-home', 'view-game', 'view-results'];
+      const views = ['view-home', 'view-game', 'view-frac', 'view-results'];
       const modals = ['modal-settings', 'modal-completion', 'modal-quit'];
+      const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-      function showView(viewId) {
+      // Restart a CSS animation class on an element.
+      function replayClass(el, cls) {
+        if (!el) return;
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+      }
+
+      // Stagger the [data-anim] children of a container so menus cascade in.
+      function staggerIn(container, selector) {
+        if (!container || REDUCED_MOTION) return;
+        const items = selector ? container.querySelectorAll(selector) : container.querySelectorAll('[data-anim]');
+        let i = 0;
+        items.forEach((el) => {
+          if (el.closest('.hidden')) return;
+          el.style.setProperty('--i', String(i++));
+          replayClass(el, 'anim-rise');
+        });
+      }
+
+      // Animation helper classes clean themselves up so hover/press transforms keep working.
+      document.addEventListener('animationend', (e) => {
+        const t = e.target;
+        if (!t || !t.classList) return;
+        if (e.animationName === 'riseIn') { t.classList.remove('anim-rise'); }
+        else if (e.animationName === 'jelly') { t.classList.remove('jelly'); }
+        else if (e.animationName === 'panelSlideR' || e.animationName === 'panelSlideL') { t.classList.remove('panel-in-right', 'panel-in-left'); }
+        else if (e.animationName === 'viewIn') { t.classList.remove('view-enter'); }
+        else if (e.animationName === 'dealIn') { t.classList.remove('deal'); }
+      });
+
+      let viewSwapTid = 0;
+      function showView(viewId, onShown) {
+        const prevId = state.currentView;
         state.currentView = viewId;
-        views.forEach((id) => {
-          const el = $(id);
-          if (el) {
+        const prev = $(prevId);
+        const next = $(viewId);
+        clearTimeout(viewSwapTid);
+
+        const reveal = () => {
+          views.forEach((id) => {
+            const el = $(id);
+            if (!el) return;
+            el.classList.remove('view-leave');
             if (id === viewId) el.classList.remove('hidden');
             else el.classList.add('hidden');
+          });
+          if (next && !REDUCED_MOTION) {
+            replayClass(next, 'view-enter');
+            staggerIn(next);
           }
-        });
+          if (typeof onShown === 'function') onShown();
+        };
+
+        const prevVisible = prev && prevId !== viewId && !prev.classList.contains('hidden');
+        if (prevVisible && !REDUCED_MOTION) {
+          prev.classList.add('view-leave');
+          viewSwapTid = setTimeout(reveal, 190);
+        } else {
+          reveal();
+        }
       }
 
       function openModal(modalId) {
         modals.forEach((id) => {
           const el = $(id);
-          if (el && id !== modalId) el.classList.add('hidden');
+          if (el && id !== modalId) {
+            clearTimeout(el._closeTid);
+            el.classList.add('hidden');
+            el.classList.remove('modal-enter', 'modal-leave');
+          }
         });
         const target = $(modalId);
-        if (target) target.classList.remove('hidden');
+        if (!target) return;
+        clearTimeout(target._closeTid);
+        target.classList.remove('hidden', 'modal-leave');
+        replayClass(target, 'modal-enter');
+        const panel = target.firstElementChild;
+        if (panel && !REDUCED_MOTION) {
+          Array.from(panel.children).forEach((child, i) => {
+            if (child.tagName === 'BUTTON' && child.classList.contains('absolute')) return;
+            child.style.setProperty('--i', String(i + 2));
+            replayClass(child, 'anim-rise');
+          });
+        }
       }
 
       function closeModal(modalId) {
         const target = $(modalId);
-        if (target) target.classList.add('hidden');
+        if (!target || target.classList.contains('hidden') || target.classList.contains('modal-leave')) return;
+        target.classList.remove('modal-enter');
+        if (REDUCED_MOTION) {
+          target.classList.add('hidden');
+          return;
+        }
+        target.classList.add('modal-leave');
+        target._closeTid = setTimeout(() => {
+          target.classList.add('hidden');
+          target.classList.remove('modal-leave');
+        }, 200);
       }
 
       function isAnyModalOpen() {
@@ -963,8 +1454,25 @@
         const toast = $('toast');
         toast.textContent = msg;
         toast.classList.remove('hidden');
+        replayClass(toast, 'toast-in');
         clearTimeout(toast._tid);
         toast._tid = setTimeout(() => toast.classList.add('hidden'), 2400);
+      }
+
+      // Count a number up for the results screen.
+      function countUp(el, target, suffix) {
+        if (!el) return;
+        const end = Number(target) || 0;
+        if (REDUCED_MOTION || end === 0) { el.textContent = `${end}${suffix || ''}`; return; }
+        const start = performance.now();
+        const dur = 900;
+        const step = (now) => {
+          const t = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = `${Math.round(end * eased)}${suffix || ''}`;
+          if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
       }
 
       function renderHeaderAndHome() {
@@ -973,25 +1481,75 @@
         $('home-player-greeting').textContent = state.playerName ? ', ' + state.playerName : '';
         $('home-prize-preview').textContent = '🎁 ' + state.prizeText;
 
-        if (state.bestScore > 0 || state.bestStreak > 0) {
+        const isFrac = state.game === 'frac';
+        const bestScore = isFrac ? state.fracBestScore : state.bestScore;
+        const bestStreak = isFrac ? state.fracBestStreak : state.bestStreak;
+        if (bestScore > 0 || bestStreak > 0) {
           $('best-record-bar').classList.remove('hidden');
-          $('best-score-val').textContent = String(state.bestScore);
-          $('best-streak-val').textContent = String(state.bestStreak);
+          $('best-score-val').textContent = String(bestScore);
+          $('best-streak-val').textContent = String(bestStreak);
+        } else {
+          $('best-record-bar').classList.add('hidden');
         }
+
+        document.querySelectorAll('.game-btn').forEach((btn) => {
+          const active = btn.dataset.game === state.game;
+          btn.classList.toggle('is-active', active);
+          btn.classList.toggle('bg-gradient-to-br', active);
+          btn.classList.toggle('from-fuchsia-500/30', active);
+          btn.classList.toggle('to-cyan-500/25', active);
+          btn.classList.toggle('border-fuchsia-300', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('shadow-lg', active);
+          btn.classList.toggle('shadow-fuchsia-500/20', active);
+          btn.classList.toggle('bg-white/5', !active);
+          btn.classList.toggle('border-white/10', !active);
+          btn.classList.toggle('text-purple-100', !active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        $('panel-flash').classList.toggle('hidden', isFrac);
+        $('panel-frac').classList.toggle('hidden', !isFrac);
 
         document.querySelectorAll('.op-btn').forEach((btn) => {
           const active = btn.dataset.op === state.op;
           btn.className = active
-            ? 'op-btn py-3 px-3 rounded-2xl text-sm font-bold border transition text-center bg-gradient-to-br from-fuchsia-500/30 to-purple-500/30 border-fuchsia-400 text-white shadow-lg shadow-fuchsia-500/15'
-            : 'op-btn py-3 px-3 rounded-2xl text-sm font-bold border transition text-center bg-white/5 border-white/10 text-purple-100 hover:bg-white/10';
+            ? 'op-btn btn-fx py-3 px-3 rounded-2xl text-sm font-bold border text-center bg-gradient-to-br from-fuchsia-500/30 to-purple-500/30 border-fuchsia-400 text-white shadow-lg shadow-fuchsia-500/15'
+            : 'op-btn btn-fx py-3 px-3 rounded-2xl text-sm font-bold border text-center bg-white/5 border-white/10 text-purple-100 hover:bg-white/10';
         });
 
         document.querySelectorAll('.diff-btn').forEach((btn) => {
           const active = btn.dataset.diff === state.diff;
           btn.className = active
-            ? 'diff-btn p-3.5 rounded-2xl text-left border transition bg-gradient-to-br from-cyan-500/25 to-blue-500/25 border-cyan-400 text-white shadow-lg shadow-cyan-500/15'
-            : 'diff-btn p-3.5 rounded-2xl text-left border transition bg-white/5 border-white/10 text-purple-100 hover:bg-white/10';
+            ? 'diff-btn btn-fx p-3.5 rounded-2xl text-left border bg-gradient-to-br from-cyan-500/25 to-blue-500/25 border-cyan-400 text-white shadow-lg shadow-cyan-500/15'
+            : 'diff-btn btn-fx p-3.5 rounded-2xl text-left border bg-white/5 border-white/10 text-purple-100 hover:bg-white/10';
         });
+
+        document.querySelectorAll('.frac-lvl-btn').forEach((btn) => {
+          const active = btn.dataset.flevel === state.fracLevel;
+          btn.className = active
+            ? 'frac-lvl-btn btn-fx p-3.5 rounded-2xl text-left border bg-gradient-to-br from-emerald-500/25 to-cyan-500/25 border-emerald-300 text-white shadow-lg shadow-emerald-500/15'
+            : 'frac-lvl-btn btn-fx p-3.5 rounded-2xl text-left border bg-white/5 border-white/10 text-purple-100 hover:bg-white/10';
+        });
+      }
+
+      // Switch the home screen between the two games with a sliding panel.
+      function selectGame(game) {
+        if (game === state.game) return;
+        const goingRight = game === 'frac';
+        state.game = game;
+        saveState();
+        renderHeaderAndHome();
+        const panel = $(game === 'frac' ? 'panel-frac' : 'panel-flash');
+        replayClass(panel, goingRight ? 'panel-in-right' : 'panel-in-left');
+        staggerIn(panel);
+        const bar = $('best-record-bar');
+        if (!bar.classList.contains('hidden')) replayClass(bar, 'jelly');
+      }
+
+      function goHome() {
+        stopAllGames();
+        renderHeaderAndHome();
+        showView('view-home');
       }
 
       // ---------- DECK GENERATION ----------
@@ -1076,8 +1634,13 @@
         state.startTime = Date.now();
         state.locked = false;
 
-        cheerGameMascot("C'est parti ! ✨");
-        showView('view-game');
+        state.game = 'flash';
+        setShellWide(false);
+        Fredja.deactivate();
+        showView('view-game', () => {
+          Fredja.activate();
+          setTimeout(() => cheerGameMascot("C'est parti ! ✨"), 700);
+        });
         renderCard();
       }
 
@@ -1164,7 +1727,7 @@
           state.score += gained;
 
           sfxCorrect(state.streak);
-          cheerGameMascot(state.streak >= 3 ? `Miaou ! Série ×${state.streak} 🔥` : 'Bravo ! ✨');
+          cheerGameMascot(state.streak >= 3 ? `Miaou ! Série ×${state.streak} 🔥` : 'Bravo ! ✨', 'cheer');
           $('feedback-emoji').textContent = state.streak >= 4 ? '🔥' : '✨';
           $('feedback-title').textContent = state.streak >= 4 ? `Série de ${state.streak} !` : 'Exact !';
           $('feedback-detail').textContent = `${card.prompt} = ${card.answer}`;
@@ -1178,7 +1741,7 @@
             given: timedOut ? 'Temps écoulé' : (Number.isFinite(parsed) ? String(parsed) : '—')
           });
           sfxWrong();
-          cheerGameMascot(timedOut ? 'Plus vite ! 🐾' : 'Tu vas réussir ! 💪');
+          cheerGameMascot(timedOut ? 'Plus vite ! 🐾' : 'Tu vas réussir ! 💪', 'sad');
           $('feedback-emoji').textContent = timedOut ? '⏰' : '💡';
           $('feedback-title').textContent = timedOut ? 'Temps écoulé !' : 'Oups !';
           $('feedback-detail').textContent = `${card.prompt} = ${card.answer}`;
@@ -1201,15 +1764,17 @@
 
       // ---------- RESULTS & QR CODE ----------
       function buildCompletionUrl() {
+        const r = state.result || {};
         const base = window.location.href.split('?')[0].split('#')[0];
         const params = new URLSearchParams({
           victoire: '1',
           nom: state.playerName || 'Championne',
-          score: `${state.correctCount}/${state.cards.length}`,
-          pts: String(state.score),
-          temps: `${state.totalTimeSec}s`,
+          score: `${r.correct || 0}/${r.total || 0}`,
+          pts: String(r.score || 0),
+          temps: `${r.timeSec || 0}s`,
           prix: state.prizeText,
-          mode: DIFF_CONFIG[state.diff].label
+          mode: r.modeLabel || 'Défi',
+          jeu: r.game || 'flash'
         });
         return `${base}?${params.toString()}`;
       }
@@ -1238,25 +1803,52 @@
         state.totalTimeSec = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
         const total = state.cards.length;
         const pct = Math.round((state.correctCount / total) * 100);
-        const won = pct >= 80;
 
         if (state.score > state.bestScore) state.bestScore = state.score;
         if (state.maxStreak > state.bestStreak) state.bestStreak = state.maxStreak;
         saveState();
 
-        $('stat-accuracy').textContent = `${pct}%`;
-        $('stat-score').textContent = String(state.score);
-        $('stat-streak').textContent = String(state.maxStreak);
-        $('stat-time').textContent = `${state.totalTimeSec}s`;
+        state.result = {
+          game: 'flash',
+          correct: state.correctCount,
+          total,
+          pct,
+          won: pct >= 80,
+          score: state.score,
+          maxStreak: state.maxStreak,
+          timeSec: state.totalTimeSec,
+          modeLabel: DIFF_CONFIG[state.diff].label,
+          winSubtitle: `${state.correctCount} bonnes réponses sur ${total} en ${state.totalTimeSec} secondes.`,
+          loseSubtitle: `${state.correctCount} bonnes réponses sur ${total} (${pct} %).`,
+          loseHint: 'Il faut au moins <strong>80 % de bonnes réponses</strong> pour débloquer le prix et le QR code. Tu y es presque !',
+          mistakesHtml: state.mistakes.map((m) =>
+            `<div class="glass-strong rounded-xl px-3.5 py-2 flex items-center justify-between text-xs">
+              <span class="font-bold text-white">${m.prompt} = <span class="text-emerald-300">${m.answer}</span></span>
+              <span class="text-rose-300">(${m.given})</span>
+            </div>`
+          ).join('')
+        };
+        Fredja.deactivate();
+        renderResults();
+      }
 
-        if (won) {
+      // Shared results screen for both games.
+      function renderResults() {
+        const r = state.result;
+        setShellWide(false);
+        $('stat-accuracy').textContent = `${r.pct}%`;
+        $('stat-score').textContent = '0';
+        $('stat-streak').textContent = String(r.maxStreak);
+        $('stat-time').textContent = `${r.timeSec}s`;
+
+        if (r.won) {
           sfxWin();
           if (typeof window.confetti === 'function') {
             window.confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
           }
           $('result-badge').textContent = '🏆';
           $('result-title').textContent = state.playerName ? `Bravo ${state.playerName} !` : 'Défi réussi !';
-          $('result-subtitle').textContent = `${state.correctCount} bonnes réponses sur ${total} en ${state.totalTimeSec} secondes.`;
+          $('result-subtitle').textContent = r.winSubtitle;
           $('win-prize-box').classList.remove('hidden');
           $('lose-hint-box').classList.add('hidden');
           $('win-prize-name').textContent = `🎁 ${state.prizeText}`;
@@ -1265,35 +1857,764 @@
         } else {
           $('result-badge').textContent = '💪';
           $('result-title').textContent = 'Presque !';
-          $('result-subtitle').textContent = `${state.correctCount} bonnes réponses sur ${total} (${pct} %).`;
+          $('result-subtitle').textContent = r.loseSubtitle;
           $('win-prize-box').classList.add('hidden');
           $('lose-hint-box').classList.remove('hidden');
+          $('lose-hint-box').innerHTML = r.loseHint;
         }
 
-        if (state.mistakes.length > 0) {
+        if (r.mistakesHtml) {
           $('mistakes-wrap').classList.remove('hidden');
-          $('mistakes-list').innerHTML = state.mistakes.map((m) =>
-            `<div class="glass-strong rounded-xl px-3.5 py-2 flex items-center justify-between text-xs">
-              <span class="font-bold text-white">${m.prompt} = <span class="text-emerald-300">${m.answer}</span></span>
-              <span class="text-rose-300">(${m.given})</span>
-            </div>`
-          ).join('');
+          $('mistakes-list').innerHTML = r.mistakesHtml;
         } else {
           $('mistakes-wrap').classList.add('hidden');
         }
 
-        showView('view-results');
+        showView('view-results', () => {
+          replayClass($('result-badge'), 'badge-spin');
+          setTimeout(() => {
+            countUp($('stat-accuracy'), r.pct, '%');
+            countUp($('stat-score'), r.score, '');
+            countUp($('stat-streak'), r.maxStreak, '');
+            countUp($('stat-time'), r.timeSec, 's');
+          }, 350);
+        });
       }
+
+      // ---------- SHARED GAME HELPERS ----------
+      function setShellWide(on) {
+        $('app-shell').classList.toggle('shell-wide', !!on);
+      }
+
+      function stopAllGames() {
+        clearInterval(state.cardTimerId);
+        clearInterval(fg.timerId);
+        fg.locked = true;
+        Fredja.deactivate();
+        setShellWide(false);
+      }
+
+      function replayCurrentGame() {
+        if (state.result && state.result.game === 'frac') startFrac();
+        else startGame();
+      }
+
+      // ---------- FRACTION MATCH ("Fractions jumelles") ----------
+      const CARD_COLORS = [
+        ['#ec4899', '#a855f7'], ['#06b6d4', '#6366f1'], ['#f59e0b', '#f43f5e'], ['#10b981', '#0ea5e9'],
+        ['#8b5cf6', '#d946ef'], ['#f97316', '#eab308'], ['#14b8a6', '#22c55e'], ['#3b82f6', '#06b6d4'],
+        ['#e11d48', '#f97316'], ['#a855f7', '#6366f1'], ['#0ea5e9', '#14b8a6'], ['#d946ef', '#f43f5e']
+      ];
+
+      const fg = {
+        cards: [],
+        selected: [],
+        found: 0,
+        total: 0,
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        mistakes: [],
+        mistakeCount: 0,
+        startTime: 0,
+        timeLeft: 0,
+        timerId: null,
+        locked: true,
+        cols: 4,
+        rows: 3
+      };
+
+      function gcd(a, b) {
+        while (b) { const t = b; b = a % b; a = t; }
+        return a;
+      }
+
+      function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+        }
+        return arr;
+      }
+
+      // Build families of equal fractions: each family shares one value, e.g. 1/2 = 2/4 = 3/6.
+      function generateFracDeck(levelKey) {
+        const cfg = FRAC_LEVELS[levelKey];
+        const bases = [];
+        for (let q = 2; q <= 12; q++) {
+          for (let p = 1; p < q; p++) {
+            if (gcd(p, q) === 1) bases.push([p, q]);
+          }
+        }
+        shuffle(bases);
+        // Biggest families first: they need the smallest denominators.
+        const sizes = cfg.sizes.slice().sort((a, b) => b - a);
+        const used = new Set();
+        const cards = [];
+        sizes.forEach((size, famId) => {
+          const base = bases.find(([p, q]) => !used.has(`${p}/${q}`) && Math.floor(cfg.maxDen / q) >= size);
+          if (!base) return;
+          used.add(`${base[0]}/${base[1]}`);
+          const maxMult = Math.floor(cfg.maxDen / base[1]);
+          const mults = shuffle(Array.from({ length: maxMult }, (_, i) => i + 1)).slice(0, size);
+          mults.forEach((m) => {
+            cards.push({ num: base[0] * m, den: base[1] * m, fam: famId, base: `${base[0]}/${base[1]}`, famSize: size });
+          });
+        });
+        shuffle(cards);
+        cards.forEach((c, i) => {
+          const colors = CARD_COLORS[Math.floor(Math.random() * CARD_COLORS.length)];
+          c.c1 = colors[0];
+          c.c2 = colors[1];
+          c.idx = i;
+          c.selected = false;
+          c.found = false;
+        });
+        return cards;
+      }
+
+      function formatClock(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      function buildFracGrid() {
+        const grid = $('frac-grid');
+        grid.innerHTML = '';
+        fg.cards.forEach((card) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'frac-card';
+          btn.style.setProperty('--c1', card.c1);
+          btn.style.setProperty('--c2', card.c2);
+          btn.style.opacity = '0';
+          btn.setAttribute('aria-label', `${card.num} sur ${card.den}`);
+          btn.innerHTML = `<span class="frac"><span>${card.num}</span><span class="bar"></span><span>${card.den}</span></span>`;
+          btn.addEventListener('click', () => onFracCardTap(card.idx));
+          card.el = btn;
+          grid.appendChild(btn);
+        });
+      }
+
+      // Size the grid so every card fits the space left on screen; rotate it on tall screens.
+      function fitFracGrid() {
+        const wrap = $('frac-grid-wrap');
+        const grid = $('frac-grid');
+        if (!wrap || state.currentView !== 'view-frac') return;
+        const W = wrap.clientWidth;
+        const H = wrap.clientHeight;
+        if (!W || !H) return;
+        let c = fg.cols;
+        let r = fg.rows;
+        if (H > W * 1.05 && c > r) { const t = c; c = r; r = t; }
+        const gap = Math.round(Math.max(4, Math.min(12, Math.min(W / c, H / r) * 0.1)));
+        let cw = Math.floor((W - gap * (c - 1)) / c);
+        let ch = Math.floor((H - gap * (r - 1)) / r);
+        cw = Math.min(cw, Math.round(ch * 1.3), 130);
+        ch = Math.min(ch, Math.round(cw * 1.3), 150);
+        grid.style.gridTemplateColumns = `repeat(${c}, ${cw}px)`;
+        grid.style.gridAutoRows = `${ch}px`;
+        grid.style.gap = `${gap}px`;
+        grid.style.fontSize = `${Math.max(10, Math.min(44, cw * 0.46, ch * 0.32)).toFixed(1)}px`;
+        grid.style.setProperty('--radius', `${Math.round(Math.max(7, Math.min(18, cw * 0.16)))}px`);
+      }
+
+      // Cards fly out from the middle of the grid one after another.
+      function dealFracCards() {
+        const grid = $('frac-grid');
+        const g = grid.getBoundingClientRect();
+        const gx = g.left + g.width / 2;
+        const gy = g.top + g.height / 2;
+        const n = fg.cards.length;
+        const stepMs = Math.min(45, 1100 / n);
+        fg.cards.forEach((card, i) => {
+          const el = card.el;
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--dx', `${Math.round(gx - (r.left + r.width / 2))}px`);
+          el.style.setProperty('--dy', `${Math.round(gy - (r.top + r.height / 2))}px`);
+          el.style.setProperty('--rot', `${Math.round(-180 + Math.random() * 360)}deg`);
+          el.style.setProperty('--d', `${Math.round(i * stepMs)}ms`);
+          el.style.opacity = '';
+          if (!REDUCED_MOTION) el.classList.add('deal');
+        });
+        return Math.round(n * stepMs + 500);
+      }
+
+      if (window.ResizeObserver) {
+        new ResizeObserver(() => fitFracGrid()).observe($('frac-grid-wrap'));
+      }
+
+      function updateFracHud() {
+        $('frac-progress').textContent = `Familles ${fg.found} / ${fg.total}`;
+        $('frac-score').textContent = String(fg.score);
+        if (fg.streak >= 2) {
+          $('frac-streak-badge').classList.remove('hidden');
+          $('frac-streak').textContent = String(fg.streak);
+        } else {
+          $('frac-streak-badge').classList.add('hidden');
+        }
+      }
+
+      function updateFracTimerUI() {
+        const cfg = FRAC_LEVELS[state.fracLevel];
+        const pct = Math.max(0, Math.min(100, (fg.timeLeft / cfg.seconds) * 100));
+        $('frac-timer').textContent = formatClock(fg.timeLeft);
+        $('frac-timer-bar').style.width = `${pct}%`;
+        const urgent = pct <= 15;
+        $('frac-timer-bar').classList.toggle('urgent', urgent);
+        $('frac-timer').classList.toggle('timer-urgent-glow', urgent);
+      }
+
+      function startFrac() {
+        ensureAudio();
+        stopAllGames();
+        const cfg = FRAC_LEVELS[state.fracLevel];
+        state.game = 'frac';
+        fg.cards = generateFracDeck(state.fracLevel);
+        fg.selected = [];
+        fg.found = 0;
+        fg.total = cfg.sizes.length;
+        fg.score = 0;
+        fg.streak = 0;
+        fg.maxStreak = 0;
+        fg.mistakes = [];
+        fg.mistakeCount = 0;
+        fg.cols = cfg.cols;
+        fg.rows = cfg.rows;
+        fg.timeLeft = cfg.seconds;
+        fg.locked = true;
+        updateFracHud();
+        updateFracTimerUI();
+        buildFracGrid();
+        setShellWide(true);
+
+        showView('view-frac', () => {
+          fitFracGrid();
+          const dealMs = dealFracCards();
+          setTimeout(() => {
+            if (state.currentView !== 'view-frac') return;
+            fg.locked = false;
+            fg.startTime = Date.now();
+            startFracTimer();
+            Fredja.activate();
+            setTimeout(() => cheerGameMascot('Trouve les jumelles ! ✨', 'cheer'), 600);
+          }, Math.min(dealMs, 1400));
+        });
+      }
+
+      function startFracTimer() {
+        clearInterval(fg.timerId);
+        let last = Date.now();
+        fg.timerId = setInterval(() => {
+          const now = Date.now();
+          const dt = (now - last) / 1000;
+          last = now;
+          if (isAnyModalOpen()) return;
+          fg.timeLeft = Math.max(0, fg.timeLeft - dt);
+          updateFracTimerUI();
+          if (fg.timeLeft <= 0) {
+            clearInterval(fg.timerId);
+            cheerGameMascot('Temps écoulé ! ⏰', 'sad');
+            fg.locked = true;
+            setTimeout(() => finishFrac(), 900);
+          }
+        }, 100);
+      }
+
+      function sfxSelect(n) {
+        playTone(520 + n * 110, 0.09, 'sine', 0);
+      }
+
+      function floatText(x, y, text, negative) {
+        const el = document.createElement('div');
+        el.className = 'float-pts' + (negative ? ' neg' : '');
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.textContent = text;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+      }
+
+      function onFracCardTap(idx) {
+        if (fg.locked || isAnyModalOpen() || state.currentView !== 'view-frac') return;
+        const card = fg.cards[idx];
+        if (!card || card.found) return;
+
+        if (card.selected) {
+          card.selected = false;
+          card.el.classList.remove('is-selected');
+          fg.selected = fg.selected.filter((i) => i !== idx);
+          playTone(380, 0.07, 'sine', 0);
+          return;
+        }
+
+        if (fg.selected.length > 0 && fg.cards[fg.selected[0]].fam !== card.fam) {
+          fracMismatch(idx);
+          return;
+        }
+
+        card.selected = true;
+        card.el.classList.add('is-selected');
+        fg.selected.push(idx);
+        sfxSelect(fg.selected.length);
+
+        if (fg.selected.length === card.famSize) fracMatch(card.fam);
+      }
+
+      function fracMismatch(idx) {
+        fg.locked = true;
+        fg.streak = 0;
+        fg.mistakeCount += 1;
+        fg.score = Math.max(0, fg.score - 15);
+        const prev = fg.cards[fg.selected[fg.selected.length - 1]];
+        const card = fg.cards[idx];
+        if (fg.mistakes.length < 8) fg.mistakes.push({ a: prev, b: card });
+        sfxWrong();
+        const tips = ['Pas égales ! 🧐', 'Regarde bien ! 👀', 'Simplifie-les ! 💡', 'Presque ! 💪'];
+        cheerGameMascot(tips[Math.floor(Math.random() * tips.length)], 'sad');
+
+        const involved = fg.selected.concat([idx]).map((i) => fg.cards[i]);
+        involved.forEach((c) => {
+          c.el.classList.remove('is-selected');
+          replayClass(c.el, 'is-wrong');
+        });
+        const r = card.el.getBoundingClientRect();
+        floatText(r.left + r.width / 2, r.top, '-15', true);
+        updateFracHud();
+
+        setTimeout(() => {
+          involved.forEach((c) => {
+            c.el.classList.remove('is-wrong');
+            c.selected = false;
+          });
+          fg.selected = [];
+          if (state.currentView === 'view-frac' && fg.timeLeft > 0) fg.locked = false;
+        }, 480);
+      }
+
+      function fracMatch(fam) {
+        const members = fg.selected.map((i) => fg.cards[i]);
+        fg.selected = [];
+        fg.streak += 1;
+        if (fg.streak > fg.maxStreak) fg.maxStreak = fg.streak;
+        const gained = 100 + members.length * 25 + (fg.streak >= 2 ? fg.streak * 20 : 0);
+        fg.score += gained;
+        fg.found += 1;
+        sfxCorrect(fg.streak);
+
+        let sx = 0;
+        let sy = 0;
+        members.forEach((c, i) => {
+          c.found = true;
+          c.selected = false;
+          const r = c.el.getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const cy = r.top + r.height / 2;
+          sx += cx;
+          sy += cy;
+          c.el.classList.remove('is-selected');
+          c.el.style.animationDelay = `${i * 70}ms`;
+          c.el.classList.add('is-matched');
+          if (typeof window.confetti === 'function' && !REDUCED_MOTION) {
+            setTimeout(() => {
+              window.confetti({
+                particleCount: 18,
+                spread: 75,
+                startVelocity: 20,
+                scalar: 0.75,
+                ticks: 70,
+                origin: { x: cx / window.innerWidth, y: cy / window.innerHeight },
+                colors: [c.c1, c.c2, '#ffffff', '#fde68a']
+              });
+            }, i * 70 + 150);
+          }
+          setTimeout(() => {
+            c.el.classList.remove('is-matched');
+            c.el.style.animationDelay = '';
+            c.el.classList.add('is-gone');
+          }, 680 + i * 70);
+        });
+        floatText(sx / members.length, sy / members.length, `+${gained}`, false);
+
+        const cheers = ['Bravo ! ✨', 'Jumelles ! 🎉', 'Miaou ! 💫', 'Trop fort ! 🌟'];
+        cheerGameMascot(fg.streak >= 3 ? `Série ×${fg.streak} ! 🔥` : cheers[Math.floor(Math.random() * cheers.length)], 'cheer');
+        updateFracHud();
+
+        if (fg.found >= fg.total) {
+          fg.locked = true;
+          clearInterval(fg.timerId);
+          setTimeout(() => {
+            if (typeof window.confetti === 'function' && !REDUCED_MOTION) {
+              window.confetti({ particleCount: 140, spread: 100, origin: { y: 0.55 } });
+            }
+            cheerGameMascot('Toutes trouvées ! 🏆', 'cheer');
+          }, 500);
+          setTimeout(() => finishFrac(), 1700);
+        }
+      }
+
+      function finishFrac() {
+        if (state.currentView !== 'view-frac') return;
+        clearInterval(fg.timerId);
+        fg.locked = true;
+        const cfg = FRAC_LEVELS[state.fracLevel];
+        const timeSec = Math.max(1, Math.round(cfg.seconds - fg.timeLeft));
+        if (fg.found >= fg.total) fg.score += Math.round(fg.timeLeft) * 3;
+        const pct = Math.round((fg.found / fg.total) * 100);
+
+        if (fg.score > state.fracBestScore) state.fracBestScore = fg.score;
+        if (fg.maxStreak > state.fracBestStreak) state.fracBestStreak = fg.maxStreak;
+        saveState();
+
+        const errText = fg.mistakeCount === 0 ? 'aucune erreur' : `${fg.mistakeCount} erreur${fg.mistakeCount > 1 ? 's' : ''}`;
+        const simp = (c) => {
+          const [p, q] = c.base.split('/');
+          return c.num === Number(p) ? `${c.num}/${c.den}` : `${c.num}/${c.den} → ${p}/${q}`;
+        };
+        state.result = {
+          game: 'frac',
+          correct: fg.found,
+          total: fg.total,
+          pct,
+          won: pct >= 80,
+          score: fg.score,
+          maxStreak: fg.maxStreak,
+          timeSec,
+          modeLabel: `Fractions • ${cfg.label}`,
+          winSubtitle: `${fg.found} familles trouvées sur ${fg.total} en ${timeSec} secondes, ${errText}.`,
+          loseSubtitle: `${fg.found} familles trouvées sur ${fg.total} (${pct} %), ${errText}.`,
+          loseHint: 'Il faut trouver au moins <strong>80 % des familles</strong> avant la fin du chrono pour débloquer le prix et le QR code. Tu y es presque !',
+          mistakesHtml: fg.mistakes.map((m) =>
+            `<div class="glass-strong rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-white">${simp(m.a)}</span>
+              <span class="text-rose-300 font-black">≠</span>
+              <span class="font-bold text-white">${simp(m.b)}</span>
+            </div>`
+          ).join('')
+        };
+        Fredja.deactivate();
+        renderResults();
+      }
+
+      // ---------- FREDJA: ROAMING MASCOT ----------
+      // Fredja walks on a coarse grid of free spots and never steps on anything marked [data-fredja-avoid]
+      // (cards, keypad, timer, HUD). Paths are found with a breadth-first search so she walks around obstacles.
+      var Fredja = (function () {
+        const root = document.createElement('div');
+        root.id = 'fredja';
+        root.setAttribute('aria-hidden', 'true');
+        root.innerHTML = `<div class="fj-flip"><div class="fj-body">${buildSiameseBearSvg('fj')}</div></div><div class="fj-bubble"></div>`;
+        document.body.appendChild(root);
+        const bubble = root.querySelector('.fj-bubble');
+
+        const STEP = 12;
+        const MARGIN = 6;
+        let active = false;
+        let S = 64;
+        let x = 0;
+        let y = 0;
+        let path = [];
+        let pathIdx = 0;
+        let rafId = 0;
+        let idleTid = 0;
+        let lastTs = 0;
+        let rects = [];
+        let rectsAt = 0;
+        let bubbleTid = 0;
+        let moodTid = 0;
+        let resizeTid = 0;
+        let bubbleAt = 0;
+
+        function sizeFor() {
+          return window.innerWidth < 640 ? 50 : 72;
+        }
+
+        function readObstacles() {
+          rects = [];
+          document.querySelectorAll('[data-fredja-avoid]').forEach((el) => {
+            if (el.closest('.hidden')) return;
+            const r = el.getBoundingClientRect();
+            if (r.width === 0 || r.height === 0) return;
+            rects.push({ l: r.left - MARGIN, t: r.top - MARGIN, r: r.right + MARGIN, b: r.bottom + MARGIN });
+          });
+          rectsAt = performance.now();
+        }
+
+        function blocked(px, py) {
+          if (px < 2 || py < 2 || px + S > window.innerWidth - 2 || py + S > window.innerHeight - 2) return true;
+          for (let i = 0; i < rects.length; i++) {
+            const o = rects[i];
+            if (px < o.r && px + S > o.l && py < o.b && py + S > o.t) return true;
+          }
+          return false;
+        }
+
+        function buildGrid() {
+          const cols = Math.max(1, Math.floor((window.innerWidth - S) / STEP) + 1);
+          const rows = Math.max(1, Math.floor((window.innerHeight - S) / STEP) + 1);
+          const ok = new Uint8Array(cols * rows);
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) ok[r * cols + c] = blocked(c * STEP, r * STEP) ? 0 : 1;
+          }
+          return { cols, rows, ok };
+        }
+
+        function cellXY(g, i) {
+          return [(i % g.cols) * STEP, Math.floor(i / g.cols) * STEP];
+        }
+
+        function nearestFree(g, px, py) {
+          let best = -1;
+          let bd = Infinity;
+          for (let i = 0; i < g.ok.length; i++) {
+            if (!g.ok[i]) continue;
+            const [cx, cy] = cellXY(g, i);
+            const d = (cx - px) * (cx - px) + (cy - py) * (cy - py);
+            if (d < bd) { bd = d; best = i; }
+          }
+          return best;
+        }
+
+        function bfs(g, start) {
+          const prev = new Int32Array(g.ok.length).fill(-2);
+          const queue = new Int32Array(g.ok.length);
+          let head = 0;
+          let tail = 0;
+          prev[start] = -1;
+          queue[tail++] = start;
+          while (head < tail) {
+            const i = queue[head++];
+            const c = i % g.cols;
+            const r = (i / g.cols) | 0;
+            for (let dr = -1; dr <= 1; dr++) {
+              for (let dc = -1; dc <= 1; dc++) {
+                if (!dr && !dc) continue;
+                const nr = r + dr;
+                const nc = c + dc;
+                if (nr < 0 || nc < 0 || nr >= g.rows || nc >= g.cols) continue;
+                const ni = nr * g.cols + nc;
+                if (!g.ok[ni] || prev[ni] !== -2) continue;
+                if (dr && dc && (!g.ok[r * g.cols + nc] || !g.ok[nr * g.cols + c])) continue;
+                prev[ni] = i;
+                queue[tail++] = ni;
+              }
+            }
+          }
+          return { prev, reached: queue.subarray(0, tail) };
+        }
+
+        function place() {
+          root.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        }
+
+        function setFacing(left) {
+          root.classList.toggle('face-left', left);
+        }
+
+        function poof() {
+          replayClass(root, 'poof');
+          setTimeout(() => root.classList.remove('poof'), 600);
+        }
+
+        function stopWalk() {
+          cancelAnimationFrame(rafId);
+          root.classList.remove('walking');
+          path = [];
+          pathIdx = 0;
+        }
+
+        function scheduleNext(ms) {
+          clearTimeout(idleTid);
+          idleTid = setTimeout(plan, ms);
+        }
+
+        function plan() {
+          clearTimeout(idleTid);
+          stopWalk();
+          if (!active) return;
+          if (isAnyModalOpen()) { scheduleNext(700); return; }
+          S = sizeFor();
+          root.style.setProperty('--fs', `${S}px`);
+          readObstacles();
+          const g = buildGrid();
+
+          let start = -1;
+          const sc = Math.round(x / STEP);
+          const sr = Math.round(y / STEP);
+          if (sc >= 0 && sr >= 0 && sc < g.cols && sr < g.rows && g.ok[sr * g.cols + sc] && !blocked(x, y)) {
+            start = sr * g.cols + sc;
+          }
+          if (start < 0) {
+            // Layout changed under her feet: hop to the nearest free spot (or hide if there is none).
+            start = nearestFree(g, x, y);
+            if (start < 0) { root.classList.remove('on'); scheduleNext(900); return; }
+            [x, y] = cellXY(g, start);
+            place();
+            poof();
+          }
+          root.classList.add('on');
+          if (REDUCED_MOTION) { scheduleNext(3000); return; }
+
+          const { prev, reached } = bfs(g, start);
+          if (reached.length < 3) { scheduleNext(2500); return; }
+          const [sx, sy] = cellXY(g, start);
+          const far = [];
+          for (let k = 0; k < reached.length; k++) {
+            const [cx, cy] = cellXY(g, reached[k]);
+            if (Math.hypot(cx - sx, cy - sy) > S * 1.2) far.push(reached[k]);
+          }
+          const pool = far.length ? far : Array.from(reached);
+          let target = pool[Math.floor(Math.random() * pool.length)];
+
+          const cells = [];
+          while (target !== start && target >= 0) {
+            cells.push(target);
+            target = prev[target];
+          }
+          cells.reverse();
+          // Keep only the corners of the path so she walks in smooth straight lines.
+          const pts = [];
+          for (let k = 0; k < cells.length; k++) {
+            const a = k > 0 ? cells[k - 1] : start;
+            const b = cells[k];
+            const c = k < cells.length - 1 ? cells[k + 1] : -1;
+            if (c < 0 || (b - a) !== (c - b)) pts.push(cellXY(g, b));
+          }
+          path = pts;
+          pathIdx = 0;
+          root.classList.add('walking');
+          lastTs = performance.now();
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function tick(ts) {
+          if (!active) return;
+          const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+          lastTs = ts;
+          if (isAnyModalOpen()) { rafId = requestAnimationFrame(tick); return; }
+          if (performance.now() - rectsAt > 400) readObstacles();
+          if (blocked(x, y)) { plan(); return; }
+          if (pathIdx >= path.length) {
+            stopWalk();
+            scheduleNext(1200 + Math.random() * 2800);
+            return;
+          }
+          const [tx, ty] = path[pathIdx];
+          const dx = tx - x;
+          const dy = ty - y;
+          const dist = Math.hypot(dx, dy);
+          const sp = S * 1.6 * dt;
+          if (Math.abs(dx) > 0.5) setFacing(dx < 0);
+          if (dist <= sp) {
+            x = tx;
+            y = ty;
+            pathIdx++;
+          } else {
+            x += (dx / dist) * sp;
+            y += (dy / dist) * sp;
+          }
+          place();
+          if (bubble.classList.contains('show') && ts - bubbleAt > 150) { bubbleAt = ts; placeBubble(); }
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function activate() {
+          active = true;
+          clearTimeout(idleTid);
+          stopWalk();
+          S = sizeFor();
+          root.style.setProperty('--fs', `${S}px`);
+          readObstacles();
+          const g = buildGrid();
+          const free = [];
+          for (let i = 0; i < g.ok.length; i++) if (g.ok[i]) free.push(i);
+          if (!free.length) { root.classList.remove('on'); scheduleNext(900); return; }
+          [x, y] = cellXY(g, free[Math.floor(Math.random() * free.length)]);
+          place();
+          root.classList.add('on');
+          poof();
+          scheduleNext(900);
+        }
+
+        function deactivate() {
+          active = false;
+          clearTimeout(idleTid);
+          clearTimeout(bubbleTid);
+          stopWalk();
+          root.classList.remove('on', 'cheer', 'sad');
+          bubble.classList.remove('show');
+        }
+
+        function say(text, mood) {
+          if (!active) return;
+          if (text) {
+            bubble.textContent = text;
+            placeBubble();
+            bubble.classList.add('show');
+            clearTimeout(bubbleTid);
+            bubbleTid = setTimeout(() => bubble.classList.remove('show'), 1700);
+          }
+          if (mood === 'cheer' || mood === 'sad') {
+            root.classList.remove('cheer', 'sad');
+            void root.offsetWidth;
+            root.classList.add(mood);
+            clearTimeout(moodTid);
+            moodTid = setTimeout(() => root.classList.remove('cheer', 'sad'), 1400);
+          }
+        }
+
+        // Put the speech bubble where it covers no card, keypad or HUD.
+        function placeBubble() {
+          {
+            const bw = bubble.offsetWidth;
+            const bh = bubble.offsetHeight;
+            readObstacles();
+            const fits = (l, t) => l >= 4 && t >= 2 && l + bw <= window.innerWidth - 4 && t + bh <= window.innerHeight - 2 &&
+              !rects.some((o) => l < o.r - MARGIN && l + bw > o.l + MARGIN && t < o.b - MARGIN && t + bh > o.t + MARGIN);
+            const cx = x + S / 2;
+            const midY = y + S / 2 - bh / 2;
+            // Candidate spots around her: above, beside, below. Keep the first one that covers nothing.
+            const spots = [
+              [cx - bw / 2, y - bh - 4, '50% 100%'],
+              [x + S + 4, midY, '0% 50%'],
+              [x - bw - 4, midY, '100% 50%'],
+              [x + S * 0.6, y - bh - 2, '0% 100%'],
+              [x + S * 0.4 - bw, y - bh - 2, '100% 100%'],
+              [cx - bw / 2, y + S + 4, '50% 0%']
+            ];
+            let pick = spots.find(([l, t]) => fits(l, t));
+            if (!pick) {
+              const l = Math.max(4, Math.min(window.innerWidth - 4 - bw, cx - bw / 2));
+              pick = [l, y < bh + 6 ? y + S + 4 : y - bh - 4, '50% 50%'];
+            }
+            bubble.style.setProperty('--bl', `${Math.round(pick[0] - x)}px`);
+            bubble.style.setProperty('--bt', `${Math.round(pick[1] - y)}px`);
+            bubble.style.setProperty('--bo', pick[2]);
+          }
+        }
+
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTid);
+          resizeTid = setTimeout(() => {
+            if (state.currentView === 'view-frac') fitFracGrid();
+            if (active) plan();
+          }, 160);
+        });
+        window.addEventListener('scroll', () => { rectsAt = 0; }, { passive: true });
+
+        return { activate, deactivate, say };
+      })();
 
       // ---------- COMPLETION MODAL ----------
       function openCompletionModal(paramsObj) {
         $('cert-name').textContent = paramsObj.nom || state.playerName || 'Championne';
+        $('cert-game-name').textContent = paramsObj.jeu === 'frac' ? 'Fractions jumelles' : 'FlashMath';
         $('cert-prize').textContent = '🎁 ' + (paramsObj.prix || state.prizeText);
-        $('cert-score').textContent = paramsObj.score || `${state.correctCount}/${state.cards.length}`;
-        $('cert-pts').textContent = paramsObj.pts || String(state.score);
-        $('cert-time').textContent = paramsObj.temps || `${state.totalTimeSec}s`;
+        $('cert-score').textContent = paramsObj.score || '—';
+        $('cert-pts').textContent = paramsObj.pts || '—';
+        $('cert-time').textContent = paramsObj.temps || '—';
         const nowStr = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-        $('cert-meta').textContent = `${paramsObj.mode || DIFF_CONFIG[state.diff].label} • ${nowStr}`;
+        $('cert-meta').textContent = `${paramsObj.mode || 'Défi'} • ${nowStr}`;
         openModal('modal-completion');
         if (typeof window.confetti === 'function') {
           window.confetti({ particleCount: 70, spread: 65, origin: { y: 0.55 } });
@@ -1309,7 +2630,8 @@
             pts: params.get('pts') || '—',
             temps: params.get('temps') || '—',
             prix: params.get('prix') || state.prizeText,
-            mode: params.get('mode') || 'Défi'
+            mode: params.get('mode') || 'Défi',
+            jeu: params.get('jeu') || 'flash'
           });
           return true;
         }
@@ -1321,6 +2643,8 @@
         btn.addEventListener('click', () => {
           state.op = btn.dataset.op;
           renderHeaderAndHome();
+          replayClass(btn, 'jelly');
+          playTone(660, 0.06, 'sine', 0);
         });
       });
 
@@ -1328,31 +2652,52 @@
         btn.addEventListener('click', () => {
           state.diff = btn.dataset.diff;
           renderHeaderAndHome();
+          replayClass(btn, 'jelly');
+          playTone(740, 0.06, 'sine', 0);
         });
       });
 
-      $('btn-start').addEventListener('click', startGame);
-      $('btn-replay').addEventListener('click', startGame);
-      $('btn-back-home').addEventListener('click', () => {
-        renderHeaderAndHome();
-        showView('view-home');
+      document.querySelectorAll('.game-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectGame(btn.dataset.game);
+          replayClass(btn, 'jelly');
+          playTone(587, 0.07, 'triangle', 0);
+          playTone(880, 0.09, 'triangle', 0.06);
+        });
       });
+
+      document.querySelectorAll('.frac-lvl-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.fracLevel = btn.dataset.flevel;
+          saveState();
+          renderHeaderAndHome();
+          replayClass(btn, 'jelly');
+          playTone(740, 0.06, 'sine', 0);
+        });
+      });
+
+      $('btn-start').addEventListener('click', () => {
+        if (state.game === 'frac') startFrac();
+        else startGame();
+      });
+      $('btn-replay').addEventListener('click', replayCurrentGame);
+      $('btn-back-home').addEventListener('click', goHome);
       $('btn-home-logo').addEventListener('click', () => {
-        if (state.currentView === 'view-game') {
+        if (state.currentView === 'view-game' || state.currentView === 'view-frac') {
           openModal('modal-quit');
           return;
         }
-        renderHeaderAndHome();
-        showView('view-home');
+        goHome();
       });
       $('btn-quit').addEventListener('click', () => {
         openModal('modal-quit');
       });
+      $('btn-frac-quit').addEventListener('click', () => {
+        openModal('modal-quit');
+      });
       $('btn-confirm-quit').addEventListener('click', () => {
-        clearInterval(state.cardTimerId);
         closeModal('modal-quit');
-        renderHeaderAndHome();
-        showView('view-home');
+        goHome();
       });
       $('btn-cancel-quit').addEventListener('click', () => closeModal('modal-quit'));
 
@@ -1427,13 +2772,15 @@
       });
 
       $('btn-open-completion').addEventListener('click', () => {
+        const r = state.result || {};
         openCompletionModal({
           nom: state.playerName || 'Championne',
-          score: `${state.correctCount}/${state.cards.length}`,
-          pts: String(state.score),
-          temps: `${state.totalTimeSec}s`,
+          score: `${r.correct || 0}/${r.total || 0}`,
+          pts: String(r.score || 0),
+          temps: `${r.timeSec || 0}s`,
           prix: state.prizeText,
-          mode: DIFF_CONFIG[state.diff].label
+          mode: r.modeLabel || 'Défi',
+          jeu: r.game || 'flash'
         });
       });
 
@@ -1451,7 +2798,8 @@
       $('btn-cert-done').addEventListener('click', closeCompletionModalClean);
       $('btn-cert-play').addEventListener('click', () => {
         closeCompletionModalClean();
-        startGame();
+        if (state.result) replayCurrentGame();
+        else { renderHeaderAndHome(); showView('view-home'); }
       });
 
       // Backdrop click closes modals
